@@ -1,0 +1,35 @@
+.subject-nav { display: block; padding: 22px 0 24px; }
+.subject-nav h2 { margin: 0 0 14px; font-size: 16px; font-weight: 400; }
+.subject-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.subject-nav a { display: inline-block; padding: 4px 0; color: var(--blue); }
+.subject-nav a:hover { text-decoration: underline; }
+.book-list { padding-bottom: 40px; }
+.book-group { padding-top: 32px; }
+.book-group h2 { margin: 0 0 12px; font-size: clamp(21px, 3.5vw, 30px); font-weight: 400; }
+.book-group ul { list-style: none; margin: 0; padding: 0; }
+.book-group li { border-top: 1px solid var(--line); }
+.book-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: start;
+  padding: 14px 0;
+  line-height: 1.55;
+}
+.book-link strong, .book-link small { display: block; }
+.book-link strong { overflow-wrap: anywhere; font-size: 17px; font-weight: 500; }
+.book-link small { margin-top: 3px; color: var(--muted); font-size: 13px; }
+.book-file { text-align: right; color: var(--blue); }
+.book-link:hover strong { text-decoration: underline; }
+@media (max-width: 480px) {
+  .book-link { gap: 12px; }
+  .book-link strong { font-size: 16px; }
+  .book-file small { max-width: 82px; }
+}
