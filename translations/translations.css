@@ -1,3 +1,5 @@
+body { --muted: #5f6570; }
+.intro .lead { color: var(--text); font-size: 18px; }
 .subject-nav { display: block; padding: 22px 0 24px; }
 .subject-nav h2 { margin: 0 0 14px; font-size: 16px; font-weight: 400; }
 .subject-nav ul {
@@ -25,11 +27,11 @@
 }
 .book-link strong, .book-link small { display: block; }
 .book-link strong { overflow-wrap: anywhere; font-size: 17px; font-weight: 500; }
-.book-link small { margin-top: 3px; color: var(--muted); font-size: 13px; }
+.book-link small { margin-top: 3px; color: var(--muted); font-size: 14px; }
 .book-file { text-align: right; color: var(--blue); }
 .book-link:hover strong { text-decoration: underline; }
 @media (max-width: 480px) {
   .book-link { gap: 12px; }
   .book-link strong { font-size: 16px; }
-  .book-file small { max-width: 82px; }
+  .book-file small { max-width: 96px; }
 }
