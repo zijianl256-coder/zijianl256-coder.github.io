@@ -56,6 +56,72 @@ function revealFragment() {
   }
 }
 
+async function rememberReadingPosition(id, article, stylesheetReady) {
+  const key = `notes-reading-position:${id}`;
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(key));
+  } catch {
+    // Reading still works if storage is disabled or the previous value is invalid.
+  }
+
+  const headings = [...article.querySelectorAll('h2[id], h3[id]')];
+  const limit = (fraction) => Math.min(1, Math.max(0, fraction));
+  function measure() {
+    const y = Math.max(0, window.scrollY);
+    const inset = headings.length ? parseFloat(getComputedStyle(headings[0]).scrollMarginTop) || 0 : 0;
+    const stops = [{ id: '', top: 0 }, ...headings.map((heading) => ({
+      id: heading.id,
+      top: Math.max(0, heading.getBoundingClientRect().top + y - inset),
+    }))];
+    const end = Math.max(stops.at(-1).top + 1, article.getBoundingClientRect().bottom + y - inset);
+    return { stops, end, y };
+  }
+
+  const canResume = !location.hash && Number.isFinite(saved?.progress) && saved.progress > 0;
+  if (location.hash || canResume) {
+    await stylesheetReady;
+    await document.fonts.ready;
+  }
+  if (canResume && !location.hash && window.scrollY === 0) {
+    const { stops, end } = measure();
+    const index = stops.findIndex((stop) => stop.id === saved.section);
+    if (index >= 0 && Number.isFinite(saved.fraction)) {
+      const from = stops[index].top;
+      const to = stops[index + 1]?.top ?? end;
+      window.scrollTo(0, from + (to - from) * limit(saved.fraction));
+    } else {
+      window.scrollTo(0, end * limit(saved.progress));
+    }
+  }
+
+  let timer = 0;
+  let lastSavedY = window.scrollY;
+  function save() {
+    clearTimeout(timer);
+    timer = 0;
+    if (window.scrollY === lastSavedY) return;
+    const { stops, end, y } = measure();
+    const index = stops.findLastIndex((stop) => stop.top <= y);
+    const from = stops[index].top;
+    const to = stops[index + 1]?.top ?? end;
+    try {
+      localStorage.setItem(key, JSON.stringify({
+        section: stops[index].id,
+        fraction: limit((y - from) / Math.max(1, to - from)),
+        progress: limit(y / end),
+      }));
+    } catch {
+      // Storage availability does not affect the document.
+    }
+    lastSavedY = y;
+  }
+
+  addEventListener('scroll', () => { if (!timer) timer = setTimeout(save, 350); }, { passive: true });
+  addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+}
+
 function mountOutline(headings, article) {
   const aside = element('aside', 'note-outline');
   const details = element('details');
@@ -212,10 +278,7 @@ async function showArticle(entry) {
   const actions = element('p', 'note-actions');
   actions.append(localize(link(repository + '/edit/main/notes/' + entry.file, ''), '在 GitHub 编辑源码', 'Edit source on GitHub'));
   content.append(actions);
-  if (location.hash) {
-    await stylesheetReady;
-    await document.fonts.ready;
-  }
+  await rememberReadingPosition(entry.id, article, stylesheetReady);
 }
 
 async function outlineItems(document, items) {
