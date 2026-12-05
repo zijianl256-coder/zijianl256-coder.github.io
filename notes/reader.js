@@ -144,16 +144,32 @@ function mountOutline(headings, article) {
     else groups.push({ ...heading, children: [] });
     byTarget.set(heading.target, article.querySelector('#' + CSS.escape(heading.target)));
   }
-  const setLabels = () => { outline.setAttribute('aria-label', localized({ zh: '本页章节', en: 'Sections on this page' })); };
+  const chapterNav = element('nav', 'article-chapters');
+  const chapterTitle = localize(element('p', 'chapter-title'), '笔记章节', 'Chapters');
+  const fragmentUrl = (id) => '#' + encodeURIComponent(id);
+  const chapterListElement = chapterList(groups.map(({ title, target }) => ({ title, target })), fragmentUrl);
+  chapterNav.append(chapterTitle, chapterListElement);
+
+  const setLabels = () => {
+    outline.setAttribute('aria-label', localized({ zh: '本页章节', en: 'Sections on this page' }));
+    chapterNav.setAttribute('aria-label', localized({ zh: '笔记章节', en: 'Chapters' }));
+  };
   setLabels();
   onLanguageChange(setLabels);
-  outline.append(chapterList(groups, (id) => '#' + encodeURIComponent(id)));
+  const outlineList = chapterList(groups, fragmentUrl);
+  outline.append(outlineList);
   details.append(summary, outline);
   aside.append(details);
 
-  const links = [...outline.querySelectorAll('a')];
-  const sections = links.map((anchor) => ({ anchor, heading: byTarget.get(decodeURIComponent(anchor.hash.slice(1))) }));
-  let active;
+  const chapterLinks = chapterListElement.querySelectorAll('a');
+  const outlineRows = [...outlineList.children];
+  const sections = outlineRows.flatMap((row, groupIndex) => [...row.querySelectorAll('a')].map((anchor) => ({
+    anchor,
+    groupIndex,
+    heading: byTarget.get(decodeURIComponent(anchor.hash.slice(1))),
+  })));
+  let active = null;
+  let activeGroup = -1;
   let frame = 0;
   function updateCurrent() {
     frame = 0;
@@ -162,6 +178,14 @@ function mountOutline(headings, article) {
     if (active === selected) return;
     active?.anchor.removeAttribute('aria-current');
     selected?.anchor.setAttribute('aria-current', 'location');
+    const groupIndex = selected?.groupIndex ?? 0;
+    if (activeGroup !== groupIndex) {
+      outlineRows[activeGroup]?.classList.remove('outline-current-group');
+      chapterLinks[activeGroup]?.removeAttribute('aria-current');
+      outlineRows[groupIndex].classList.add('outline-current-group');
+      chapterLinks[groupIndex].setAttribute('aria-current', 'location');
+      activeGroup = groupIndex;
+    }
     currentTitle.textContent = selected?.anchor.textContent ?? '';
     if (selected && wideScreen.matches && details.open) {
       const item = selected.anchor.getBoundingClientRect();
@@ -176,12 +200,14 @@ function mountOutline(headings, article) {
   addEventListener('resize', refresh);
   refresh();
 
-  outline.addEventListener('click', (event) => {
+  const jumpToHeading = (event) => {
     const anchor = event.target.closest('a');
     if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (!wideScreen.matches) details.open = false;
     byTarget.get(decodeURIComponent(anchor.hash.slice(1)))?.focus({ preventScroll: true });
-  });
+  };
+  outline.addEventListener('click', jumpToHeading);
+  chapterNav.addEventListener('click', jumpToHeading);
   details.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !wideScreen.matches && details.open) {
       details.open = false;
@@ -189,7 +215,7 @@ function mountOutline(headings, article) {
     }
   });
 
-  return aside;
+  return [chapterNav, aside];
 }
 
 function enhanceArticle(article, headings, stylesheetReady) {
@@ -270,7 +296,9 @@ async function showArticle(entry) {
   const article = element('article', 'note-prose');
   article.lang = entry.lang ?? 'zh-CN';
   article.innerHTML = parser.renderer.render(tokens, parser.options, env);
-  if (headings.length) layout.append(mountOutline(headings, article));
+  document.body.classList.add('article-reader');
+  if (headings.length) layout.append(...mountOutline(headings, article));
+  else layout.classList.add('reader-without-outline');
   layout.append(article);
   content.append(layout);
   enhanceArticle(article, headings, stylesheetReady);

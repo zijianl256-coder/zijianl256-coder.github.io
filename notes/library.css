@@ -46,6 +46,24 @@ body { --muted: #5f6570; }
 .resources li, .related-notes li { margin: 10px 0; }
 .library-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .library-footer a { color: var(--blue); }
+.article-reader {
+  color-scheme: light dark;
+  --bg: light-dark(#fbf6ed, #2b2118);
+  --text: light-dark(#372a20, #f6ecdf);
+  --muted: light-dark(#665342, #cdb9a5);
+  --blue: light-dark(#87411e, #f0c3a2);
+  --line: light-dark(#deceb9, #6e5744);
+  --reader-highlight: light-dark(#f2e3ce, #453328);
+  --reader-mast: light-dark(#f6ebda, #382a20);
+}
+.article-reader main, .article-reader footer { width: min(1230px, calc(100% - 72px)); }
+.article-reader main > nav {
+  min-height: 62px;
+  background: var(--reader-mast);
+  box-shadow: 0 0 0 100vmax var(--reader-mast);
+  clip-path: inset(0 -100vmax);
+}
+.article-reader .reader-intro { padding: 32px 0 24px; }
 .reader-intro h1 { font-size: clamp(32px, 5.2vw, 54px); }
 .reader-layout {
   display: grid;
@@ -72,12 +90,14 @@ body { --muted: #5f6570; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.article-chapters { display: none; }
+.reader-without-outline { display: block; }
 .note-prose { grid-column: 1; grid-row: 1; min-width: 0; max-width: 72ch; line-height: 1.85; }
 .note-prose h2 { margin: 2rem 0 0.75rem; font-size: clamp(22px, 3vw, 28px); font-weight: 500; }
 .note-prose h3 { margin: 1.6rem 0 0.6rem; font-size: 19px; }
 .note-prose [id] { scroll-margin-top: 18px; }
-.note-prose .section-permalink { margin-left: 0.55em; font-size: 0.8em; opacity: 0.72; text-decoration: none; }
-.note-prose .section-permalink:hover, .note-prose .section-permalink:focus-visible { opacity: 1; }
+.note-prose .section-permalink { margin-left: 0.55em; font-size: 0.8em; text-decoration: none; }
+.note-prose .section-permalink:hover, .note-prose .section-permalink:focus-visible { text-decoration: underline; }
 .note-prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 3px 0 7px; }
 .note-prose .katex-display > .katex { width: max-content; min-width: 100%; }
 .note-prose .katex-display:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
@@ -89,7 +109,40 @@ body { --muted: #5f6570; }
 .book-outline ul ul { padding-left: 18px; }
 .book-outline li { margin: 8px 0; line-height: 1.55; }
 .book-outline > ul > li { padding: 10px 0; border-top: 1px solid var(--line); }
+@media (min-width: 1080px) {
+  .article-reader { --reader-rail: clamp(150px, 15vw, 185px); --reader-gap: clamp(25px, 3vw, 39px); }
+  .article-reader .reader-intro, .article-reader .note-actions, .article-reader .related-notes {
+    margin-inline: calc(var(--reader-rail) + var(--reader-gap));
+  }
+  .reader-layout:not(.reader-without-outline) {
+    grid-template-columns: var(--reader-rail) minmax(0, 1fr) var(--reader-rail);
+    gap: var(--reader-gap);
+  }
+  .reader-layout:not(.reader-without-outline) .note-prose { grid-column: 2; }
+  .note-outline { grid-column: 3; }
+  .outline-links > ul > li:not(.outline-current-group) { display: none; }
+  .article-chapters {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 18px;
+    max-height: calc(100dvh - 36px);
+    overflow: auto;
+    min-height: 0;
+    padding: 4px 0 10px;
+    border: 0;
+  }
+  .chapter-title { margin: 7px 0 10px; font-size: 15px; }
+  .article-chapters ul { margin: 0; padding: 0; list-style: none; }
+  .article-chapters a { display: block; padding: 7px 9px; line-height: 1.5; font-size: 14px; color: var(--muted); }
+  .article-chapters a:hover, .article-chapters a[aria-current] { color: var(--blue); background: var(--reader-highlight); }
+  .article-chapters a[aria-current] { font-weight: 600; }
+  .article-reader #reader-content:has(.reader-without-outline) :is(.reader-intro, .note-actions, .related-notes) { margin-inline: 0; }
+}
 @media (max-width: 760px) {
+  .article-reader main, .article-reader footer { width: calc(100% - 40px); }
   .reader-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .note-outline, .note-prose { grid-column: auto; grid-row: auto; }
   .note-outline { top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
