@@ -1,0 +1,80 @@
+{
+  "topics": [
+    {
+      "id": "gauge-theory",
+      "zh": "规范理论",
+      "en": "Gauge theory"
+    },
+    {
+      "id": "four-manifolds",
+      "zh": "四维流形",
+      "en": "Four-manifolds"
+    },
+    {
+      "id": "bundles-and-characteristic-classes",
+      "zh": "向量丛与示性类",
+      "en": "Bundles and characteristic classes"
+    }
+  ],
+  "entries": [
+    {
+      "id": "principal-bundle-connections",
+      "kind": "article",
+      "title": {
+        "zh": "主丛上的联络",
+        "en": "Connections on Principal Bundles"
+      },
+      "description": {
+        "zh": "从向量丛的局部联络形式出发，推导主丛联络的水平空间与联络形式定义。",
+        "en": "From local connection forms on vector bundles to horizontal spaces and connection forms on principal bundles."
+      },
+      "topics": [
+        "gauge-theory",
+        "bundles-and-characteristic-classes"
+      ],
+      "aliases": [
+        "主纤维丛",
+        "主丛联络",
+        "纤维丛",
+        "联络形式",
+        "水平分布",
+        "principal connection",
+        "gauge potential"
+      ],
+      "file": "sources/principal-bundle-connections.md",
+      "related": [
+        "gauge-theory"
+      ]
+    },
+    {
+      "id": "gauge-theory",
+      "kind": "book",
+      "title": {
+        "zh": "四维流形上的规范理论",
+        "en": "Gauge Theory on Four-Manifolds"
+      },
+      "description": {
+        "zh": "讨论班笔记，涵盖四维流形不变量、联络、Spinᶜ 几何与 Dirac 算子等。",
+        "en": "Seminar notes on four-manifold invariants, connections, and Spinᶜ geometry and Dirac operators."
+      },
+      "topics": [
+        "gauge-theory",
+        "four-manifolds"
+      ],
+      "aliases": [
+        "规范理论",
+        "联络",
+        "Hodge 理论",
+        "Dirac 算子",
+        "Spin-c",
+        "Gauge Theory Seminar",
+        "connections",
+        "Hodge theory"
+      ],
+      "file": "gauge-theory.pdf",
+      "related": [
+        "principal-bundle-connections"
+      ]
+    }
+  ]
+}
