@@ -1,5 +1,5 @@
 import {
-  element, entryUrl, link, loadCatalogue, localize, localized,
+  element, entryUrl, link, loadCatalogue, localize, localized, onLanguageChange,
 } from './library.js';
 
 const status = document.querySelector('#reader-status');
@@ -56,6 +56,116 @@ function revealFragment() {
   }
 }
 
+function mountOutline(headings, article) {
+  const aside = element('aside', 'note-outline');
+  const details = element('details');
+  const wideScreen = matchMedia('(min-width: 761px)');
+  const fitOutline = () => { details.open = wideScreen.matches; };
+  fitOutline();
+  wideScreen.addEventListener('change', fitOutline);
+
+  const summary = element('summary');
+  const currentTitle = element('span', 'outline-current');
+  currentTitle.setAttribute('aria-hidden', 'true');
+  summary.append(localize(element('span'), '本页目录', 'On this page'), currentTitle);
+
+  const outline = element('nav', 'outline-links');
+  const byTarget = new Map();
+  const groups = [];
+  for (const heading of headings) {
+    const parent = groups.at(-1);
+    if (heading.level === 3 && parent?.level === 2) parent.children.push(heading);
+    else groups.push({ ...heading, children: [] });
+    byTarget.set(heading.target, article.querySelector('#' + CSS.escape(heading.target)));
+  }
+  const setLabels = () => { outline.setAttribute('aria-label', localized({ zh: '本页章节', en: 'Sections on this page' })); };
+  setLabels();
+  onLanguageChange(setLabels);
+  outline.append(chapterList(groups, (id) => '#' + encodeURIComponent(id)));
+  details.append(summary, outline);
+  aside.append(details);
+
+  const links = [...outline.querySelectorAll('a')];
+  const sections = links.map((anchor) => ({ anchor, heading: byTarget.get(decodeURIComponent(anchor.hash.slice(1))) }));
+  let active;
+  let frame = 0;
+  function updateCurrent() {
+    frame = 0;
+    const threshold = wideScreen.matches ? 74 : 96;
+    const selected = sections.findLast(({ heading }) => heading.getBoundingClientRect().top <= threshold);
+    if (active === selected) return;
+    active?.anchor.removeAttribute('aria-current');
+    selected?.anchor.setAttribute('aria-current', 'location');
+    currentTitle.textContent = selected?.anchor.textContent ?? '';
+    if (selected && wideScreen.matches && details.open) {
+      const item = selected.anchor.getBoundingClientRect();
+      const viewport = details.getBoundingClientRect();
+      if (item.bottom > viewport.bottom) details.scrollTop += item.bottom - viewport.bottom;
+      else if (item.top < viewport.top) details.scrollTop += item.top - viewport.top;
+    }
+    active = selected;
+  }
+  const refresh = () => { if (!frame) frame = requestAnimationFrame(updateCurrent); };
+  addEventListener('scroll', refresh, { passive: true });
+  addEventListener('resize', refresh);
+  refresh();
+
+  outline.addEventListener('click', (event) => {
+    const anchor = event.target.closest('a');
+    if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!wideScreen.matches) details.open = false;
+    byTarget.get(decodeURIComponent(anchor.hash.slice(1)))?.focus({ preventScroll: true });
+  });
+  details.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !wideScreen.matches && details.open) {
+      details.open = false;
+      summary.focus();
+    }
+  });
+
+  return aside;
+}
+
+function enhanceArticle(article, headings, stylesheetReady) {
+  const permalinks = headings.map(({ title, target }) => {
+    const heading = article.querySelector('#' + CSS.escape(target));
+    heading.tabIndex = -1;
+    const permalink = link('#' + encodeURIComponent(target), '§');
+    permalink.className = 'section-permalink';
+    heading.append(permalink);
+    return { permalink, title };
+  });
+  const labelPermalinks = () => {
+    for (const { permalink, title } of permalinks) {
+      const description = localized({ zh: `${title}的直达链接`, en: `Link to ${title}` });
+      permalink.setAttribute('aria-label', description);
+      permalink.title = description;
+    }
+  };
+  labelPermalinks();
+  onLanguageChange(labelPermalinks);
+
+  const formulas = [...article.querySelectorAll('.katex-display')];
+  const refreshOverflow = () => {
+    for (const formula of formulas) {
+      const scrollable = formula.scrollWidth > formula.clientWidth + 1;
+      if (scrollable) {
+        formula.tabIndex = 0;
+        formula.setAttribute('role', 'region');
+        formula.setAttribute('aria-label', localized({ zh: '可横向滚动的公式', en: 'Horizontally scrollable equation' }));
+      } else {
+        formula.removeAttribute('tabindex');
+        formula.removeAttribute('role');
+        formula.removeAttribute('aria-label');
+      }
+    }
+  };
+  const observer = new ResizeObserver(refreshOverflow);
+  observer.observe(article);
+  stylesheetReady.then(() => document.fonts.ready).then(refreshOverflow);
+  onLanguageChange(refreshOverflow);
+}
+
 async function showArticle(entry) {
   const [response, { createMathMarkdown }] = await Promise.all([
     fetch(entry.file),
@@ -87,27 +197,17 @@ async function showArticle(entry) {
     for (let suffix = 2; usedIds.has(target); suffix++) target = baseId + '-' + suffix;
     usedIds.add(target);
     token.attrSet('id', target);
-    if (token.tag === 'h2') headings.push({ title: label, target });
+    if (token.tag === 'h2' || token.tag === 'h3') headings.push({ title: label, target, level: Number(token.tag[1]) });
   }
 
   const layout = element('div', 'reader-layout');
-  if (headings.length) {
-    const aside = element('aside', 'note-outline');
-    const details = element('details');
-    const wideScreen = matchMedia('(min-width: 761px)');
-    const fitOutline = () => { details.open = wideScreen.matches; };
-    fitOutline();
-    wideScreen.addEventListener('change', fitOutline);
-    const summary = localize(element('summary'), '本页目录', 'On this page');
-    details.append(summary, chapterList(headings, (id) => '#' + encodeURIComponent(id)));
-    aside.append(details);
-    layout.append(aside);
-  }
   const article = element('article', 'note-prose');
   article.lang = entry.lang ?? 'zh-CN';
   article.innerHTML = parser.renderer.render(tokens, parser.options, env);
+  if (headings.length) layout.append(mountOutline(headings, article));
   layout.append(article);
   content.append(layout);
+  enhanceArticle(article, headings, stylesheetReady);
 
   const actions = element('p', 'note-actions');
   actions.append(localize(link(repository + '/edit/main/notes/' + entry.file, ''), '在 GitHub 编辑源码', 'Edit source on GitHub'));

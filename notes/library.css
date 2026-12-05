@@ -61,12 +61,26 @@ body { --muted: #5f6570; }
   border-left: 1px solid var(--line);
 }
 .note-outline summary { min-height: 40px; padding: 8px 0; cursor: pointer; }
+.outline-current { display: none; }
+.outline-links { display: block; min-height: 0; border: 0; }
 .note-outline a { display: block; padding: 6px 0; color: var(--blue); line-height: 1.5; font-size: 14px; }
+.note-outline ul ul { padding-left: 13px; }
+.note-outline ul ul a { color: var(--muted); }
+.note-outline a[aria-current="location"] {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .note-prose { grid-column: 1; grid-row: 1; min-width: 0; max-width: 72ch; line-height: 1.85; }
 .note-prose h2 { margin: 2rem 0 0.75rem; font-size: clamp(22px, 3vw, 28px); font-weight: 500; }
 .note-prose h3 { margin: 1.6rem 0 0.6rem; font-size: 19px; }
 .note-prose [id] { scroll-margin-top: 18px; }
+.note-prose .section-permalink { margin-left: 0.55em; font-size: 0.8em; opacity: 0.72; text-decoration: none; }
+.note-prose .section-permalink:hover, .note-prose .section-permalink:focus-visible { opacity: 1; }
 .note-prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 3px 0 7px; }
+.note-prose .katex-display > .katex { width: max-content; min-width: 100%; }
+.note-prose .katex-display:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .note-prose img { max-width: 100%; height: auto; }
 .note-prose pre { overflow-x: auto; }
 .note-prose table { display: block; overflow-x: auto; border-collapse: collapse; }
@@ -78,6 +92,30 @@ body { --muted: #5f6570; }
 @media (max-width: 760px) {
   .reader-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .note-outline, .note-prose { grid-column: auto; grid-row: auto; }
-  .note-outline { position: static; }
-  .note-outline details { max-height: none; }
+  .note-outline { top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .note-outline details { max-height: none; overflow: visible; padding: 0 8px; border: 0; }
+  .note-outline summary { min-height: 44px; padding: 12px 0; }
+  .outline-current {
+    display: inline-block;
+    max-width: calc(100% - 10em);
+    margin-left: 0.85em;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  .outline-links {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: min(65dvh, 28rem);
+    padding: 0 12px 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .outline-links a { display: flex; align-items: center; min-height: 44px; }
+  .note-prose [id] { scroll-margin-top: 60px; }
 }
