@@ -314,10 +314,13 @@ async function outlineItems(document, items) {
     let target = null;
     if (item.dest) {
       try {
-        const destination = typeof item.dest === 'string' ? await document.getDestination(item.dest) : item.dest;
+        const name = typeof item.dest === 'string' ? item.dest : null;
+        const destination = name ? await document.getDestination(name) : item.dest;
         const reference = destination?.[0];
-        if (Number.isInteger(reference)) target = reference + 1;
-        else if (reference) target = (await document.getPageIndex(reference)) + 1;
+        const pageIndex = Number.isInteger(reference) ? reference : reference ? await document.getPageIndex(reference) : -1;
+        if (pageIndex >= 0 && pageIndex < document.numPages) {
+          target = name ? 'nameddest=' + encodeURIComponent(name) : 'page=' + (pageIndex + 1);
+        }
       } catch (error) {
         console.warn('Could not resolve a PDF bookmark', item.title, error);
       }
@@ -350,7 +353,7 @@ async function showBook(entry) {
     const bookmarks = await outlineItems(pdfDocument, (await pdfDocument.getOutline()) ?? []);
     if (bookmarks.length) {
       state.remove();
-      section.append(chapterList(bookmarks, (page) => entry.file + '#page=' + page));
+      section.append(chapterList(bookmarks, (fragment) => entry.file + '#' + fragment));
     } else {
       localize(state, '这版 PDF 没有章节书签，可直接打开全文。', 'This PDF has no chapter bookmarks. You can open the full document above.');
     }
