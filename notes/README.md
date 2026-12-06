@@ -5,7 +5,8 @@
 ## 更新已有笔记
 
 - **网页笔记**：打开 [Markdown 源文件目录](https://github.com/zijianl256-coder/zijianl256-coder.github.io/tree/main/notes/sources)，用 GitHub 的铅笔按钮修改；也可以在笔记正文底部点「在 GitHub 编辑源码」。保留文件名和 `catalogue.json` 中的 `id`，读者仍能用原网址访问新内容。
-- **讲义 PDF**：在 [notes 目录](https://github.com/zijianl256-coder/zijianl256-coder.github.io/tree/main/notes)使用 **Add file → Upload files**，上传同名的新 PDF，例如 `gauge-theory.pdf`。书签生成的网页目录会随新版 PDF 更新。导出 PDF 时启用章节书签；没有书签时，网页仍提供全文链接。
+- **讲义 PDF**：在 [notes 目录](https://github.com/zijianl256-coder/zijianl256-coder.github.io/tree/main/notes)使用 **Add file → Upload files**，上传同名的新 PDF。对于按 PDF 书签显示的讲义，网页目录会随新版 PDF 更新。
+- **《四维流形上的规范理论》**：从原 LaTeX 工程重新导出 `gauge-theory/` 的网页正文与目录，并与新的 `gauge-theory.pdf` 一起提交。`catalogue.json` 中的 `reader` 指向网页入口，`file` 指向完整 PDF。保留目录路径、章标识和已有 LaTeX 标签可维持续读与直达链接。
 - **找回旧版**：在 GitHub 打开被更新的文件，点 **History** 查看历史提交。
 
 ## 新增笔记

@@ -21,8 +21,8 @@ export function link(href, label) {
   return node;
 }
 
-export function entryUrl(id) {
-  return `reader.html?note=${encodeURIComponent(id)}`;
+export function entryUrl(id, reader) {
+  return reader ?? `reader.html?note=${encodeURIComponent(id)}`;
 }
 
 export function onLanguageChange(callback) {

@@ -16,7 +16,7 @@ function showSection(title, entries) {
   const list = element('ul', 'library-list');
   for (const entry of entries) {
     const item = element('li');
-    const anchor = link(entryUrl(entry.id), localized(entry.title));
+    const anchor = link(entryUrl(entry.id, entry.reader), localized(entry.title));
     const summary = localize(element('p'), entry.description.zh, entry.description.en);
     item.append(anchor, summary);
     list.append(item);

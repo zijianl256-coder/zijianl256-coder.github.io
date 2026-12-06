@@ -62,7 +62,7 @@ function addRelated(entry, entries) {
   const list = element('ul');
   for (const note of related) {
     const row = element('li');
-    row.append(localize(link(entryUrl(note.id), ''), note.title.zh, note.title.en));
+    row.append(localize(link(entryUrl(note.id, note.reader), ''), note.title.zh, note.title.en));
     list.append(row);
   }
   section.append(list);
@@ -394,6 +394,10 @@ async function start() {
   const entry = entries.find((candidate) => candidate.id === id);
   if (!entry) {
     localize(status, '找不到这篇笔记。可返回笔记目录继续浏览。', 'Note not found. Return to the catalogue to keep browsing.');
+    return;
+  }
+  if (entry.reader) {
+    location.replace(entryUrl(entry.id, entry.reader) + location.hash);
     return;
   }
 
