@@ -58,8 +58,8 @@ async function start() {
       query.split(/\s+/).every((word) => searchable.get(entry.id).includes(word)));
 
     catalogue.replaceChildren();
-    showSection(['专题笔记', 'Topic notes'], matching.filter(({ kind }) => kind === 'article'));
     showSection(['讲义与系列', 'Lecture notes and series'], matching.filter(({ kind }) => kind === 'book'));
+    showSection(['专题笔记', 'Topic notes'], matching.filter(({ kind }) => kind === 'article'));
     localize(status,
       matching.length ? `${matching.length} 项资料` : '没有匹配的笔记。可清除搜索或切换主题。',
       matching.length ? `${matching.length} ${matching.length === 1 ? 'result' : 'results'}` : 'No notes match. Clear the search or select another topic.');
@@ -85,5 +85,5 @@ async function start() {
 
 start().catch((error) => {
   console.error(error);
-  localize(status, '暂时无法加载笔记索引。可使用下方的 PDF 链接。', 'The catalogue could not be loaded. The PDF link is available below.');
+  localize(status, '暂时无法加载笔记索引。可打开下方的讲义。', 'The catalogue could not be loaded. You can still open the lecture notes below.');
 });
