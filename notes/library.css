@@ -109,6 +109,29 @@ body { --muted: #5f6570; }
 .book-outline ul ul { padding-left: 18px; }
 .book-outline li { margin: 8px 0; line-height: 1.55; }
 .book-outline > ul > li { padding: 10px 0; border-top: 1px solid var(--line); }
+.book-outline-row { display: flex; align-items: center; gap: 8px; }
+.book-outline-toggle {
+  flex: 0 0 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--blue);
+  cursor: pointer;
+}
+.book-outline-toggle:hover { border-color: currentColor; }
+.book-outline-toggle:focus-visible { outline-offset: 2px; }
+.book-outline-toggle::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.book-outline-toggle[aria-expanded='false']::before { transform: translateX(-2px) rotate(-45deg); }
 @media (min-width: 1080px) {
   .article-reader { --reader-rail: clamp(150px, 15vw, 185px); --reader-gap: clamp(25px, 3vw, 39px); }
   .article-reader .reader-intro, .article-reader .note-actions, .article-reader .related-notes {

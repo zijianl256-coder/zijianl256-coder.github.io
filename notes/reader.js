@@ -19,13 +19,34 @@ function noteTitle(entry) {
   content.append(header);
 }
 
-function chapterList(chapters, makeUrl) {
+function chapterList(chapters, makeUrl, branchId = '') {
   const list = element('ul');
-  for (const chapter of chapters) {
+  for (const [index, chapter] of chapters.entries()) {
     const row = element('li');
-    if (chapter.target !== null) row.append(link(makeUrl(chapter.target), chapter.title));
-    else row.textContent = chapter.title;
-    if (chapter.children?.length) row.append(chapterList(chapter.children, makeUrl));
+    const title = chapter.target !== null ? link(makeUrl(chapter.target), chapter.title) : element('span');
+    if (chapter.target === null) title.textContent = chapter.title;
+    row.append(title);
+    if (chapter.children?.length) {
+      const childId = branchId && `${branchId}-${index}`;
+      const children = chapterList(chapter.children, makeUrl, childId);
+      if (childId) {
+        const header = element('div', 'book-outline-row');
+        const toggle = element('button', 'book-outline-toggle');
+        title.id = `${childId}-title`;
+        children.id = childId;
+        toggle.type = 'button';
+        toggle.setAttribute('aria-labelledby', title.id);
+        toggle.setAttribute('aria-controls', childId);
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.addEventListener('click', () => {
+          children.hidden = !children.hidden;
+          toggle.setAttribute('aria-expanded', String(!children.hidden));
+        });
+        header.append(title, toggle);
+        row.append(header);
+      }
+      row.append(children);
+    }
     list.append(row);
   }
   return list;
@@ -353,7 +374,7 @@ async function showBook(entry) {
     const bookmarks = await outlineItems(pdfDocument, (await pdfDocument.getOutline()) ?? []);
     if (bookmarks.length) {
       state.remove();
-      section.append(chapterList(bookmarks, (fragment) => entry.file + '#' + fragment));
+      section.append(chapterList(bookmarks, (fragment) => entry.file + '#' + fragment, 'bookmark-children'));
     } else {
       localize(state, '这版 PDF 没有章节书签，可直接打开全文。', 'This PDF has no chapter bookmarks. You can open the full document above.');
     }
