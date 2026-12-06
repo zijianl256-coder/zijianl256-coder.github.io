@@ -34,10 +34,11 @@ function chapterList(chapters, makeUrl, branchId = '') {
         const toggle = element('button', 'book-outline-toggle');
         title.id = `${childId}-title`;
         children.id = childId;
+        children.hidden = true;
         toggle.type = 'button';
         toggle.setAttribute('aria-labelledby', title.id);
         toggle.setAttribute('aria-controls', childId);
-        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
         toggle.addEventListener('click', () => {
           children.hidden = !children.hidden;
           toggle.setAttribute('aria-expanded', String(!children.hidden));
