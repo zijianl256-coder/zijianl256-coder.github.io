@@ -18,6 +18,12 @@
   const smallScreen = matchMedia("(max-width: 760px)");
   const chapterChunks = new Map();
   const pendingChunks = new Map();
+  const variants = new WeakMap();
+  let mathTools;
+  let pendingLayout;
+  let layoutVersion = 0;
+  let lastWidth = -1;
+  let resizeFrame = 0;
 
   let currentPage;
   let currentHeadings = [];
@@ -203,9 +209,94 @@
     }
   }
 
+  function bindShortMath() {
+    // Treat a short expression and its punctuation as one typographic unit.
+    for (const math of chapterBody.querySelectorAll("p > .katex, li > .katex")) {
+      const source = math.querySelector("annotation")?.textContent;
+      if (!source || source.length > 32) continue;
+      const next = math.nextSibling;
+      const group = document.createElement("span");
+      group.className = "short-math";
+      math.before(group);
+      group.append(math);
+      if (next?.nodeType === Node.TEXT_NODE && /^[,.;:!?，。；：、！？]/.test(next.data)) {
+        group.append(next.data[0]);
+        next.deleteData(0, 1);
+      }
+    }
+  }
+
+  const tooWide = el => el.scrollWidth > el.clientWidth;
+  const sourceOf = el => el.querySelector("annotation")?.textContent.trim().replace(/\s+/g, " ");
+
+  async function ensureLayout() {
+    // A jump can arrive while a chapter is loading fonts or while the phone rotates.
+    while (lastWidth !== chapterBody.clientWidth || pendingLayout) {
+      if (!pendingLayout) {
+        pendingLayout = reflowMath().finally(() => { pendingLayout = undefined; });
+      }
+      await pendingLayout;
+    }
+  }
+
+  async function reflowMath() {
+    const version = layoutVersion;
+    const displays = Array.from(chapterBody.querySelectorAll(".katex-display"));
+    document.documentElement.setAttribute("data-typesetting", "");
+    try {
+      for (const el of chapterBody.querySelectorAll(".stack-number")) el.classList.remove("stack-number");
+      for (const el of displays) {
+        const pair = variants.get(el);
+        if (pair?.compact.isConnected) pair.compact.replaceWith(pair.full);
+        el.classList.remove("narrow-math", "dense-array");
+      }
+      lastWidth = chapterBody.clientWidth;
+      await document.fonts.ready;
+      if (version !== layoutVersion) return;
+      const withNumber = displays.filter(el => el.closest(".numbered-equation") && tooWide(el));
+      for (const el of withNumber) el.closest(".numbered-equation").classList.add("stack-number");
+      const wide = displays.filter(tooWide);
+      if (wide.length) {
+        mathTools ??= Promise.all([import("./linebreaks.js?v=lecture-1"), import("../vendor/markdown.mjs")])
+          .then(([rules, lib]) => ({ breaks: rules.breaks, md: lib.createMathMarkdown() }));
+        const { breaks, md } = await mathTools;
+        if (version !== layoutVersion) return;
+        for (const el of wide) {
+          const source = sourceOf(el);
+          if (source?.includes("\\begin{array}") || source?.includes("\\begin{pmatrix}")) {
+            el.classList.add("dense-array");
+          }
+          const tex = breaks.get(source);
+          if (!tex) continue;
+          // Retain the original MathML, TeX annotation and reference target.
+          let pair = variants.get(el);
+          if (!pair) {
+            const template = document.createElement("template");
+            template.innerHTML = md.renderer.rules.math_block([{ content: tex }], 0, md.options, {});
+            const compact = template.content.querySelector(".katex-html");
+            const full = el.querySelector(".katex-html");
+            if (!compact || !full) continue;
+            pair = { compact, full };
+            variants.set(el, pair);
+          }
+          pair.full.replaceWith(pair.compact);
+          el.classList.add("narrow-math");
+        }
+        void chapterBody.offsetHeight;
+        await document.fonts.ready;
+      }
+    } catch (err) {
+      // Horizontal scrolling remains usable even if the optional layouts are unavailable.
+      console.warn("Could not load narrow equation layouts", err);
+    } finally {
+      if (version === layoutVersion) markOverflow();
+      document.documentElement.removeAttribute("data-typesetting");
+    }
+  }
+
   function markOverflow() {
     for (const item of chapterBody.querySelectorAll(".katex-display, .book-table-wrap")) {
-      if (item.scrollWidth > item.clientWidth + 1) {
+      if (tooWide(item)) {
         item.tabIndex = 0;
         item.setAttribute("role", "region");
         item.setAttribute("aria-label", item.classList.contains("katex-display") ? "可横向滚动的公式" : "可横向滚动的表格");
@@ -263,7 +354,10 @@
   }
 
   function mountChapter(page, html) {
+    layoutVersion++;
+    lastWidth = -1;
     chapterBody.innerHTML = html;
+    bindShortMath();
     document.title = headingLabel(page) + " | 四维流形上的规范理论";
     chapterTitle.replaceChildren();
     if (page.number) {
@@ -331,7 +425,7 @@
       }
     } else status.hidden = true;
 
-    await document.fonts.ready;
+    await ensureLayout();
     if (version !== routeVersion) return;
     const target = route.anchor && document.getElementById(route.anchor);
     if (target && chapterBody.contains(target)) {
@@ -345,7 +439,6 @@
       if (fromLink) chapterTitle.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-    markOverflow();
     ready = true;
     savePosition();
     queueHighlight();
@@ -375,8 +468,11 @@
     saveTimer = setTimeout(savePosition, 280);
   }, { passive: true });
   addEventListener("resize", () => {
-    markOverflow();
-    queueHighlight();
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(async () => {
+      if (ready) await ensureLayout();
+      queueHighlight();
+    });
   });
   addEventListener("pagehide", savePosition);
   document.addEventListener("visibilitychange", () => {
