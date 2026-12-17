@@ -410,7 +410,7 @@ body { --muted: #5f6570; }
 html{scrollbar-width:thin}
 @font-face{
   font-family:"Lecture Song SC";
-  src:url("./lecture-song.woff2?v=81f54807d3bad1") format("woff2");
+  src:url("./lecture-song.woff2?v=382d7ba33c2289") format("woff2");
   font-weight:200 900;
   font-display:swap;
   unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF01-FFEF;
