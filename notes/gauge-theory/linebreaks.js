@@ -619,4 +619,8 @@ export const breaks = new Map([
   ["R^\\nabla(X,Y) = \\nabla_X\\nabla_Y - \\nabla_Y\\nabla_X - \\nabla_{[X,Y]}.","\\begin{gathered}R^\\nabla(X,Y) = \\nabla_X\\nabla_Y - \\nabla_Y\\nabla_X\\\\[.24em]  - \\nabla_{[X,Y]}.\\end{gathered}"],
   ["\\sum_{i<j} c(e^i)c(e^j) \\left( \\nabla_{A,e_i}\\nabla_{A,e_j} - \\nabla_{A,e_j}\\nabla_{A,e_i} \\right)\\psi.","\\begin{gathered}\\sum_{i<j} c(e^i)c(e^j)\\\\[.24em]  \\left( \\nabla_{A,e_i}\\nabla_{A,e_j} - \\nabla_{A,e_j}\\nabla_{A,e_i} \\right)\\psi.\\end{gathered}"],
   ["D_A^2 = \\nabla_A^*\\nabla_A + \\sum_{i<j} c(e^i)c(e^j) R^{S_A}(e_i,e_j).","\\begin{gathered}D_A^2 = \\nabla_A^*\\nabla_A\\\\[.24em]  + \\sum_{i<j} c(e^i)c(e^j) R^{S_A}(e_i,e_j).\\end{gathered}"],
+  ["K+e \\qquad\\text{和}\\qquad K-e","\\begin{gathered}K+e \\qquad\\text{和}\\\\[.24em] K-e\\end{gathered}"],
+  ["K+e \\qquad\\text{和}\\qquad K-e.","\\begin{gathered}K+e \\qquad\\text{和}\\\\[.24em] K-e.\\end{gathered}"],
+  ["SW_X \\qquad\\text{和}\\qquad SW_Y.","\\begin{gathered}SW_X \\qquad\\text{和}\\\\[.24em] SW_Y.\\end{gathered}"],
+  ["e \\qquad\\text{和}\\qquad -e,","\\begin{gathered}e \\qquad\\text{和}\\\\[.24em] -e,\\end{gathered}"],
 ]);
