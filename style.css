@@ -24,7 +24,7 @@ h1 { margin: 0; font-size: clamp(72px, 8.5vw, 130px); font-weight: 400; letter-s
 .text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
 .portrait { margin: 0; height: 365px; overflow: hidden; background: #e8edfa; }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 37%; }
-.archive { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 16px; padding: 28px 0 34px; border-bottom: 1px solid var(--line); }
+.archive { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 16px; padding: 28px 0 34px; border-bottom: 1px solid var(--line); }
 .archive-link:not(:first-child) { padding-left: 16px; border-left: 1px solid var(--line); }
 .number { color: var(--blue); font-size: 17px; }
 .archive h2 { font-size: clamp(18px, 1.7vw, 23px); font-weight: 400; margin: 10px 0; line-height: 1.5; display: flex; gap: 8px; align-items: baseline; }
