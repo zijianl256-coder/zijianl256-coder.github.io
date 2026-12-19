@@ -357,6 +357,10 @@ body { --muted: #5f6570; }
   .preview-reader .reader-rails .toc-line > a { min-height: 44px; padding-block: 10px; }
   .preview-reader .reader-rails .toc-line .toc-toggle { flex-basis: 44px; width: 44px; }
   .preview-reader .note-prose .math-statement { padding-inline: 12px; }
+  .note-prose .note-illustration figcaption > a[href*="#nameddest=figure."] {
+    display: inline-block;
+    white-space: nowrap;
+  }
 }
 
 /* Lecture typography */
