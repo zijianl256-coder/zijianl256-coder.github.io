@@ -49,7 +49,7 @@
     if (pendingChunks.has(page.id)) return pendingChunks.get(page.id);
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "./chapters/" + encodeURIComponent(page.id) + ".js?v=26c56de55dd7d5";
+      script.src = "./chapters/" + encodeURIComponent(page.id) + ".js?v=ed7f0e015a5a3b";
       script.onload = () => {
         script.remove();
         if (chapterChunks.has(page.id)) resolve(chapterChunks.get(page.id));
