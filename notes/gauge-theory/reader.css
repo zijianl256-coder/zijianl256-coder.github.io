@@ -416,7 +416,7 @@ body { --muted: #5f6570; }
 html{scrollbar-width:thin}
 @font-face{
   font-family:"Lecture Song SC";
-  src:url("./lecture-song.woff2?v=651dfacaadc472") format("woff2");
+  src:url("./lecture-song.woff2?v=26c56de55dd7d5") format("woff2");
   font-weight:200 900;
   font-display:swap;
   unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF01-FFEF;
@@ -460,3 +460,18 @@ html{scrollbar-width:thin}
 @media (hover:none){
   .preview-reader .note-prose .section-permalink {opacity:.62}
 }
+.preview-reader .note-prose .glossary-wrap { overflow: visible; }
+.preview-reader .note-prose table.glossary-table {
+  table-layout: fixed;
+  width: 100%;
+}
+.preview-reader .note-prose .glossary-table :is(th, td) {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.preview-reader .note-prose .glossary-table thead th:first-child { width: 34%; }
+.preview-reader .note-prose .glossary-table thead th:last-child { width: 23%; }
+.preview-reader .note-prose .glossary-table td:last-child { overflow-wrap: normal; }
+.preview-reader .note-prose .glossary-table td a { white-space: nowrap; }
+.preview-reader .note-prose .note-description dt { font-weight: 700; }
+.preview-reader .note-prose .note-description dd { margin-inline-start: 1.25em; }

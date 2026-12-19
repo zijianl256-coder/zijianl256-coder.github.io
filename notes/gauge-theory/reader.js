@@ -49,7 +49,7 @@
     if (pendingChunks.has(page.id)) return pendingChunks.get(page.id);
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "./chapters/" + encodeURIComponent(page.id) + ".js?v=651dfacaadc472";
+      script.src = "./chapters/" + encodeURIComponent(page.id) + ".js?v=26c56de55dd7d5";
       script.onload = () => {
         script.remove();
         if (chapterChunks.has(page.id)) resolve(chapterChunks.get(page.id));
@@ -257,7 +257,7 @@
       for (const el of withNumber) el.closest(".numbered-equation").classList.add("stack-number");
       const wide = displays.filter(tooWide);
       if (wide.length) {
-        mathTools ??= Promise.all([import("./linebreaks.js?v=651dfacaadc472"), import("../vendor/markdown.mjs")])
+        mathTools ??= Promise.all([import("./linebreaks.js?v=26c56de55dd7d5"), import("../vendor/markdown.mjs")])
           .then(([rules, lib]) => ({ breaks: rules.breaks, md: lib.createMathMarkdown() }));
         const { breaks, md } = await mathTools;
         if (version !== layoutVersion) return;
