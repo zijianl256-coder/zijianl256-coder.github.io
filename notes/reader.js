@@ -357,6 +357,9 @@ async function showBook(entry) {
   const download = localize(link(entry.file, ''), '下载 PDF', 'Download PDF');
   download.download = '';
   actions.append(open, download);
+  if (entry.reader) {
+    actions.append(localize(link(entryUrl(entry.id, entry.reader), ''), '返回分章网页版', 'Back to chapter reader'));
+  }
   content.append(actions);
 
   const section = element('section', 'library-section book-outline');
@@ -390,13 +393,15 @@ async function showBook(entry) {
 async function start() {
   localize(status, '正在加载笔记…', 'Loading note…');
   const { entries } = await loadCatalogue();
-  const id = new URLSearchParams(location.search).get('note');
+  const params = new URLSearchParams(location.search);
+  const id = params.get('note');
   const entry = entries.find((candidate) => candidate.id === id);
   if (!entry) {
     localize(status, '找不到这篇笔记。可返回笔记目录继续浏览。', 'Note not found. Return to the catalogue to keep browsing.');
     return;
   }
-  if (entry.reader) {
+  const usePdf = entry.id === 'gauge-theory' && entry.kind === 'book' && params.get('format') === 'pdf';
+  if (entry.reader && !usePdf) {
     location.replace(entryUrl(entry.id, entry.reader) + location.hash);
     return;
   }
@@ -405,7 +410,11 @@ async function start() {
   status.textContent = '';
   delete status.dataset.zh;
   delete status.dataset.en;
-  if (entry.kind === 'book') await showBook(entry);
+  const version = usePdf && params.get('v');
+  const pdfEntry = /^[a-f0-9]{12}$/.test(version ?? '')
+    ? { ...entry, file: entry.file + '?v=' + version }
+    : entry;
+  if (entry.kind === 'book') await showBook(pdfEntry);
   else await showArticle(entry);
   addRelated(entry, entries);
   revealFragment();

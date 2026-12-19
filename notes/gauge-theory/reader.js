@@ -348,7 +348,7 @@
       link.append(kind, label);
       nav.append(link);
     }
-    document.getElementById("chapter-pdf").href = "../gauge-theory.pdf?v=651dfacaadc472" +
+    document.getElementById("chapter-pdf").href = "../gauge-theory.pdf?v=90032953f121" +
       (page.pdfDestination ? "#nameddest=" + encodeURIComponent(page.pdfDestination) : "");
     document.getElementById("back-to-chapter-top").href = path(page);
   }
