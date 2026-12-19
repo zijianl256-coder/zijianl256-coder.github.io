@@ -357,6 +357,14 @@
     layoutVersion++;
     lastWidth = -1;
     chapterBody.innerHTML = html;
+
+    // Some LaTeX labels follow the statement title. Scroll to the title itself.
+    for (const anchor of chapterBody.querySelectorAll(".math-statement-title + .note-anchor[id]")) {
+      const title = anchor.previousElementSibling;
+      if (title.id) continue;
+      title.id = anchor.id;
+      anchor.removeAttribute("id");
+    }
     bindShortMath();
     document.title = headingLabel(page) + " | 四维流形上的规范理论";
     chapterTitle.replaceChildren();

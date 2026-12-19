@@ -280,6 +280,49 @@ function enhanceArticle(article, headings, stylesheetReady) {
   onLanguageChange(refreshOverflow);
 }
 
+
+function formatLectureStatements(article) {
+  const numbered = /^(定义|命题|定理|引理|推论|例|约定|注)\s+(\d+(?:\.\d+)+)\b/u;
+  const targets = new Map();
+  for (const paragraph of article.querySelectorAll(':scope > p')) {
+    const first = paragraph.firstChild;
+    const statement = first?.nodeName === 'STRONG' && first.textContent.trim().match(numbered);
+    if (statement) {
+      const [, kind, number] = statement;
+      const id = 'statement-' + number;
+      let destination = paragraph;
+      if (kind === '定义') {
+        destination = element('p', 'math-statement-title');
+        paragraph.before(destination);
+        destination.append(first);
+      }
+      destination.id = id;
+      targets.set(`${kind} ${number}`, id);
+    }
+
+    const marker = first?.nodeType === Node.TEXT_NODE && first.data.match(/^证明[.．。:：](?=\s|$)/u);
+    if (marker) {
+      const title = element('p', 'math-proof-title');
+      const strong = element('strong');
+      first.splitText(marker[0].length);
+      strong.append(first);
+      title.append(strong);
+      paragraph.before(title);
+      if (!paragraph.firstElementChild && !paragraph.textContent.trim()) {
+        paragraph.remove();
+      }
+    }
+  }
+
+  for (const anchor of article.querySelectorAll('a[href^="#"]')) {
+    const text = anchor.textContent.trim();
+    const match = text.match(numbered);
+    if (match?.[0] !== text) continue;
+    const id = targets.get(`${match[1]} ${match[2]}`);
+    if (id) anchor.setAttribute('href', '#' + id);
+  }
+}
+
 async function showArticle(entry) {
   const [response, { createMathMarkdown }] = await Promise.all([
     fetch(entry.file),
@@ -324,7 +367,10 @@ async function showArticle(entry) {
   article.lang = entry.lang ?? 'zh-CN';
   article.innerHTML = parser.renderer.render(tokens, parser.options, env);
   document.body.classList.add('article-reader');
-  if (entry.typography === 'lecture') document.body.classList.add('lecture-typography');
+  if (entry.typography === 'lecture') {
+    document.body.classList.add('lecture-typography');
+    formatLectureStatements(article);
+  }
   if (headings.length) layout.append(...mountOutline(headings, article));
   else layout.classList.add('reader-without-outline');
   layout.append(article);

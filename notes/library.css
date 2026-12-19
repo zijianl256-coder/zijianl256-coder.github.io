@@ -230,3 +230,14 @@ body { --muted: #5f6570; }
 @media (max-width: 380px) {
   .lecture-typography .note-prose .katex-display > .katex { font-size: 1.045em; }
 }
+
+.lecture-typography .note-prose .math-statement-title {
+  margin: 1.5rem 0 .42em;
+  color: light-dark(#844127, #edb497);
+  font-size: 1.045em;
+  font-weight: 600;
+  line-height: 1.65;
+}
+.lecture-typography .note-prose .math-statement-title strong { font-weight: 650; }
+.lecture-typography .note-prose .math-proof-title { margin: 1em 0 .35em; font-weight: 600; }
+.lecture-typography .note-prose :is(.math-statement-title, .math-proof-title) + p { margin-top: 0; }
