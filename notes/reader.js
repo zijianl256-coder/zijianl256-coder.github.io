@@ -324,6 +324,7 @@ async function showArticle(entry) {
   article.lang = entry.lang ?? 'zh-CN';
   article.innerHTML = parser.renderer.render(tokens, parser.options, env);
   document.body.classList.add('article-reader');
+  if (entry.typography === 'lecture') document.body.classList.add('lecture-typography');
   if (headings.length) layout.append(...mountOutline(headings, article));
   else layout.classList.add('reader-without-outline');
   layout.append(article);

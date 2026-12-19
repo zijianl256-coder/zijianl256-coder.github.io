@@ -1,4 +1,5 @@
 body { --muted: #5f6570; }
+.library-featured a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 .library-toolbar { margin: 26px 0 16px; }
 .library-toolbar label { display: block; margin-bottom: 8px; font-size: 16px; }
 .library-toolbar input {
@@ -194,4 +195,38 @@ body { --muted: #5f6570; }
   }
   .outline-links a { display: flex; align-items: center; min-height: 44px; }
   .note-prose [id] { scroll-margin-top: 60px; }
+}
+
+/* Match the Gauge Theory reader for notes that use lecture typography. */
+@font-face {
+  font-family: "Lecture Song SC";
+  src: url("./gauge-theory/lecture-song.woff2?v=26c56de55dd7d5") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF01-FFEF;
+}
+.article-reader.lecture-typography {
+  --lecture-cjk: "Noto Serif SC", "Source Han Serif SC", "Lecture Song SC", "Songti SC", STSong, SimSun, serif;
+  font-family: "Times New Roman", var(--lecture-cjk);
+}
+.lecture-typography :is(.article-chapters, .note-outline, .note-actions, footer) {
+  font-family: Georgia, var(--lecture-cjk);
+}
+.lecture-typography .reader-intro h1 { font-size: 40.5px; font-weight: 500; letter-spacing: 0; }
+.lecture-typography .note-prose { max-width: 40em; font-size: 18px; line-height: 1.88; line-break: strict; }
+.lecture-typography .note-prose h2 { font-size: 1.48em; font-weight: 550; line-height: 1.45; }
+.lecture-typography .note-prose h3 { font-size: 1.19em; font-weight: 600; line-height: 1.48; }
+.lecture-typography .note-prose .katex { font-size: 1.10em; line-height: 1.2; }
+.lecture-typography .note-prose .katex-display > .katex { font-size: 1.15em; }
+.lecture-typography .note-prose :is(h2, h3) .katex { font-size: 1.02em; }
+@media (max-width: 580px) {
+  .lecture-typography .reader-intro h1 { font-size: 29px; }
+  .lecture-typography .note-prose { font-size: 16.5px; line-height: 1.85; }
+  .lecture-typography .note-prose h2 { font-size: 1.29em; }
+  .lecture-typography .note-prose h3 { font-size: 1.14em; }
+  .lecture-typography .note-prose .katex { font-size: 1.075em; }
+  .lecture-typography .note-prose .katex-display > .katex { font-size: 1.095em; }
+}
+@media (max-width: 380px) {
+  .lecture-typography .note-prose .katex-display > .katex { font-size: 1.045em; }
 }
