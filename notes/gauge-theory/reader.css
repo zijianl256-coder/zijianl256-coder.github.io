@@ -145,6 +145,12 @@ body { --muted: #5f6570; }
 .note-prose .katex-display > .katex { width: max-content; min-width: 100%; }
 .note-prose .katex-display:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .note-prose img { max-width: 100%; height: auto; }
+.note-prose .note-illustration {
+  margin: 1.5em 0;
+  text-align: center;
+}
+.note-prose .note-illustration img { display: block; margin-inline: auto; }
+.note-prose .note-illustration figcaption { margin-top: .5em; font-size: .925em; }
 .note-prose pre { overflow-x: auto; }
 .note-prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .note-prose :is(td, th) { padding: 6px; border: 1px solid var(--line); }
@@ -410,7 +416,7 @@ body { --muted: #5f6570; }
 html{scrollbar-width:thin}
 @font-face{
   font-family:"Lecture Song SC";
-  src:url("./lecture-song.woff2?v=b563bd4e00b123") format("woff2");
+  src:url("./lecture-song.woff2?v=651dfacaadc472") format("woff2");
   font-weight:200 900;
   font-display:swap;
   unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF01-FFEF;

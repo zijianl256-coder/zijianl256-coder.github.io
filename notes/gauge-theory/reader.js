@@ -49,7 +49,7 @@
     if (pendingChunks.has(page.id)) return pendingChunks.get(page.id);
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "./chapters/" + encodeURIComponent(page.id) + ".js?v=b563bd4e00b123";
+      script.src = "./chapters/" + encodeURIComponent(page.id) + ".js?v=651dfacaadc472";
       script.onload = () => {
         script.remove();
         if (chapterChunks.has(page.id)) resolve(chapterChunks.get(page.id));
@@ -257,7 +257,7 @@
       for (const el of withNumber) el.closest(".numbered-equation").classList.add("stack-number");
       const wide = displays.filter(tooWide);
       if (wide.length) {
-        mathTools ??= Promise.all([import("./linebreaks.js?v=b563bd4e00b123"), import("../vendor/markdown.mjs")])
+        mathTools ??= Promise.all([import("./linebreaks.js?v=651dfacaadc472"), import("../vendor/markdown.mjs")])
           .then(([rules, lib]) => ({ breaks: rules.breaks, md: lib.createMathMarkdown() }));
         const { breaks, md } = await mathTools;
         if (version !== layoutVersion) return;
@@ -348,7 +348,7 @@
       link.append(kind, label);
       nav.append(link);
     }
-    document.getElementById("chapter-pdf").href = "../gauge-theory.pdf?v=b563bd4e00b123" +
+    document.getElementById("chapter-pdf").href = "../gauge-theory.pdf?v=651dfacaadc472" +
       (page.pdfDestination ? "#nameddest=" + encodeURIComponent(page.pdfDestination) : "");
     document.getElementById("back-to-chapter-top").href = path(page);
   }
