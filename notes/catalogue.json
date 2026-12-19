@@ -40,6 +40,39 @@
       "file": "gauge-theory.pdf",
       "reader": "gauge-theory/",
       "related": []
+    },
+    {
+      "id": "plane-cubics-to-elliptic-surfaces",
+      "kind": "article",
+      "title": {
+        "zh": "从平面三次曲线到椭圆曲面",
+        "en": "From Plane Cubics to Elliptic Surfaces"
+      },
+      "description": {
+        "zh": "从光滑、节点和尖点三次曲线出发，讨论亏格、爆破、三次曲线束与椭圆曲面的纤维和。",
+        "en": "Smooth, nodal, and cuspidal cubics, genus calculations, blow-ups, and the construction of elliptic surfaces by fiber sum."
+      },
+      "topics": [
+        "four-manifolds"
+      ],
+      "aliases": [
+        "三次曲线",
+        "亏格",
+        "爆破",
+        "椭圆曲面",
+        "纤维和",
+        "cubic pencils",
+        "elliptic surfaces",
+        "fiber sum",
+        "K3",
+        "Grauert"
+      ],
+      "file": "sources/plane-cubics-to-elliptic-surfaces.md",
+      "lang": "zh-CN",
+      "bibliography": "numbered",
+      "related": [
+        "gauge-theory"
+      ]
     }
   ]
 }

@@ -314,6 +314,11 @@ async function showArticle(entry) {
     if (token.tag === 'h2' || token.tag === 'h3') headings.push({ title: label, target, level: Number(token.tag[1]) });
   }
 
+  if (entry.bibliography === 'numbered') {
+    const { markBibliography } = await import('./bibliography.mjs');
+    markBibliography(tokens, parser, env);
+  }
+
   const layout = element('div', 'reader-layout');
   const article = element('article', 'note-prose');
   article.lang = entry.lang ?? 'zh-CN';
