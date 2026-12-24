@@ -65,3 +65,6 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 30px; display: flex;
   .archive-link:nth-child(odd) { border-left: 0; padding-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .arrow { transition: none; } }
+.open-source-entry { border-block: 1px solid var(--line); padding: 21px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; }
+.open-source-entry h2 { font-weight: 400; font-size: 23px; margin: 0; }
+.open-source-entry p { flex: 1 1 320px; }

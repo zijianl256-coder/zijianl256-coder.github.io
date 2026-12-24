@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tzuchien 中译 · 开源工具</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body data-title-zh="Tzuchien 中译 · 开源工具" data-title-en="Tzuchien · Open Source">
+<a class="skip-link" href="#main" data-zh="跳转到内容" data-en="Skip to content">跳转到内容</a>
+<div class="page project-page">
+  <header>
+    <nav aria-label="Site navigation" data-label-zh="站点导航" data-label-en="Site navigation">
+      <a class="brand" href="../../">Tzuchien</a>
+      <a class="project-nav" href="../../#open-source" data-zh="开源工具" data-en="Open Source">开源工具</a>
+      <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch to English">中文 / EN</button>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="project-hero" aria-labelledby="project-title">
+      <div class="project-intro">
+        <p class="project-kicker" data-zh="数学书译排工具" data-en="MATHEMATICAL TYPESETTING">数学书译排工具</p>
+        <h1 id="project-title" data-zh="Tzuchien 中译" data-en="Tzuchien">Tzuchien 中译</h1>
+        <p class="project-subtitle" data-zh="数学书的 LaTeX 译排与审校" data-en="A LaTeX workflow for Chinese translations of mathematics books">数学书的 LaTeX 译排与审校</p>
+        <p class="project-summary" data-zh="从原书 PDF 或英文 LaTeX 建立中文工程。逐章译排，保留定理与公式编号，用术语表、审计报告和原页锚点核对成稿。" data-en="Start from a source PDF or an English LaTeX project. Translate chapter by chapter, preserve theorem and equation numbering, and check the result against a glossary, audit reports, and source-page anchors.">从原书 PDF 或英文 LaTeX 建立中文工程。逐章译排，保留定理与公式编号，用术语表、审计报告和原页锚点核对成稿。</p>
+        <div class="project-actions">
+          <a class="project-button" href="tzuchien-zh-v0.1.0.zip" download><span data-zh="下载 v0.1.0" data-en="Download v0.1.0">下载 v0.1.0</span><span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#quick-start" data-zh="安装与使用" data-en="Installation">安装与使用</a>
+          <a class="text-link" href="linear-projections-zh.pdf" data-zh="样例 PDF ↗" data-en="Sample PDF ↗">样例 PDF ↗</a>
+        </div>
+      </div>
+      <figure class="sample-figure">
+        <a class="sample-image" href="linear-projections-zh.pdf" aria-label="查看《线性投影》样例 PDF" data-label-zh="查看《线性投影》样例 PDF" data-label-en="Open the Linear Projections sample PDF">
+          <img src="sample-page.png" alt="《线性投影》译本正文，显示定义、定理和证明" data-alt-zh="《线性投影》译本正文，显示定义、定理和证明" data-alt-en="Translated chapter showing a definition, theorem, and proof" width="620" height="510">
+        </a>
+        <figcaption>
+          <span data-zh="《线性投影》 · 译本正文" data-en="Linear Projections · Translated chapter">《线性投影》 · 译本正文</span>
+          <a class="text-link" href="linear-projections-en.pdf" data-zh="对照英文底本 ↗" data-en="English source ↗">对照英文底本 ↗</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="project-workflow" aria-label="译排流程" data-label-zh="译排流程" data-label-en="Translation workflow">
+      <article>
+        <h2 data-zh="建立译排工程" data-en="Set up the project">建立译排工程</h2>
+        <p data-zh="记录印刷页与 PDF 物理页的对应关系，按底本配置定理、公式和图的编号。" data-en="Map printed pages to physical PDF pages and configure theorem, equation, and figure numbering from the source.">记录印刷页与 PDF 物理页的对应关系，按底本配置定理、公式和图的编号。</p>
+      </article>
+      <article>
+        <h2 data-zh="按章译排" data-en="Translate by chapter">按章译排</h2>
+        <p data-zh="共享术语表和编号规则，每章单独试编。索引页码自动链接回译文正文。" data-en="Share a glossary and numbering rules across chapters. Compile chapters independently and link index entries back to the translation.">共享术语表和编号规则，每章单独试编。索引页码自动链接回译文正文。</p>
+      </article>
+      <article>
+        <h2 data-zh="审校与交付" data-en="Review the edition">审校与交付</h2>
+        <p data-zh="用脚本核对编号、公式与术语，逐页对照底本复核数学内容，并查看最终 PDF。" data-en="Audit numbering, formulas, and terminology. Review the mathematical content against the source and inspect the final PDF.">用脚本核对编号、公式与术语，逐页对照底本复核数学内容，并查看最终 PDF。</p>
+      </article>
+    </section>
+
+    <section class="project-install" id="quick-start" aria-labelledby="quick-start-title">
+      <div>
+        <h2 id="quick-start-title" data-zh="安装与使用" data-en="Installation">安装与使用</h2>
+        <p data-zh="解压源码，将含 SKILL.md 的内层 tzuchien-zh 目录装入宿主的技能目录，也可以直接运行 Python 脚本。样例使用 Windows、Python 与 TeX Live 验证。" data-en="Unpack the source. Add the inner tzuchien-zh folder containing SKILL.md to your host’s skills directory, or run the Python scripts directly. The sample was verified on Windows with Python and TeX Live.">解压源码，将含 SKILL.md 的内层 tzuchien-zh 目录装入宿主的技能目录，也可以直接运行 Python 脚本。样例使用 Windows、Python 与 TeX Live 验证。</p>
+        <a class="text-link" href="https://github.com/zijianl256-coder/tzuchien-zh#安装" data-zh="GitHub 安装说明 ↗" data-en="Setup guide on GitHub ↗">GitHub 安装说明 ↗</a>
+      </div>
+      <pre tabindex="0"><code>python ./tzuchien-zh/scripts/new_zh_book.py ./book-zh --title "书名" --chapters 1 --source-pdf ./book.pdf</code></pre>
+    </section>
+  </main>
+  <footer><span>Tzuchien</span><a class="text-link" href="../../" data-zh="返回主页" data-en="Back to home">返回主页</a></footer>
+</div>
+<script src="../../content.js"></script>
+<script src="project.js"></script>
+</body>
+</html>
