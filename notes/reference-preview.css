@@ -1,0 +1,26 @@
+#ref-card {
+  position:fixed; z-index:9999; box-sizing:border-box;
+  width:min(480px, calc(100vw - 24px)); padding:15px 19px 17px;
+  color:var(--text,#232b37); background:var(--bg,#fff);
+  border:1px solid color-mix(in srgb,currentColor 17%,transparent); border-radius:10px;
+  box-shadow:0 10px 32px #15244120,0 2px 5px #1524410d;
+  margin:0;
+}
+#ref-card header {display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  line-height:1.65; margin:0 0 10px; padding:0 0 9px;
+  border-bottom:1px solid color-mix(in srgb,currentColor 13%,transparent)}
+#ref-card header a {white-space:nowrap; font-size:12px; text-decoration:none}
+#ref-card a {color:var(--blue,#2459bd); text-underline-offset:3px}
+#ref-card a:hover {text-decoration:underline}
+#ref-card .ref-text {max-height: min(39vh,350px); overflow:auto; overscroll-behavior:contain; overflow-wrap:anywhere}
+#ref-card p {margin:0 0 .6em}
+#ref-card p:last-child {margin:0}
+#ref-card header .math-statement-title {margin:0;font-weight:650}
+#ref-card .katex-display {overflow:auto; padding:4px; margin:.35em 0}
+.note-prose a.ref-active {background:#a2c6ff65;box-shadow:0 0 0 3px #a2c6ff65;border-radius:2px}
+
+#ref-card[hidden] {display:none}
+#ref-card {overflow:auto;overscroll-behavior:contain}
+#ref-card img {max-width:100%;height:auto}
+#ref-card .ref-text > :first-child {margin-top:0}
+#ref-card .ref-text > :last-child {margin-bottom:0}

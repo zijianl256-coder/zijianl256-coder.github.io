@@ -44,6 +44,22 @@
   const path = (page, id) => "#" + page.id + (id ? "/" + encodeURIComponent(id) : "");
   const headingLabel = item => [item.number, item.title].filter(Boolean).join(" ");
 
+  // Reuse the reader's chapter loader without changing the route or reading position.
+  let previewChapter, previewFragment;
+  window.gaugeBook.lookup = async hash => {
+    const [chapter, id] = hash.split("/");
+    const page = pageById.get(chapter);
+    if (!page || !id) return;
+    if (previewChapter !== chapter) {
+      const html = await loadChapter(page);
+      const template = document.createElement("template");
+      template.innerHTML = html;
+      previewFragment = template.content;
+      previewChapter = chapter;
+    }
+    return previewFragment.getElementById(id);
+  };
+
   function loadChapter(page) {
     if (chapterChunks.has(page.id)) return Promise.resolve(chapterChunks.get(page.id));
     if (pendingChunks.has(page.id)) return pendingChunks.get(page.id);
