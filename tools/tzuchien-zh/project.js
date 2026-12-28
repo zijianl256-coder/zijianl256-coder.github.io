@@ -29,7 +29,260 @@
   new MutationObserver(dictionary).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   dictionary();
 
+  const figures = {
+  "duality": {
+    "pages": [
+      37,
+      21
+    ],
+    "title": [
+      "对偶图中的两支箭头",
+      "Two arrows in the duality diagram"
+    ],
+    "note": [
+      "原图的两支箭头贴着轮廓。重绘时将 Tν 和 M 的标记向两侧移开，便于看清箭头分别指向哪里。",
+      "The labels Tν and M sit farther from the outlines in the redrawing. Follow the two arrows to see which part each denotes."
+    ],
+    "marks": [
+      [
+        [
+          0,
+          44,
+          16,
+          13
+        ],
+        [
+          80,
+          44,
+          12,
+          13
+        ]
+      ],
+      [
+        [
+          4,
+          46,
+          12,
+          13
+        ],
+        [
+          85,
+          46,
+          12,
+          13
+        ]
+      ]
+    ],
+    "size": [
+      [
+        415,
+        465
+      ],
+      [
+        775,
+        600
+      ]
+    ]
+  },
+  "bundle": {
+    "pages": [
+      157,
+      100
+    ],
+    "title": [
+      "圆盘丛与零截面",
+      "The disk bundle and its zero section"
+    ],
+    "note": [
+      "先看圆筒两端的 L × 1 和 L × 0，再沿虚线追踪被遮住的轮廓。译图把两处标记与轮廓分开，保留了原图的左右次序。",
+      "Start with L × 1 and L × 0 at the ends of the cylinder. Dashed lines trace the hidden arcs. The labels retain their original left-to-right order."
+    ],
+    "marks": [
+      [
+        [
+          45,
+          4,
+          18,
+          17
+        ],
+        [
+          74,
+          4,
+          18,
+          17
+        ]
+      ],
+      [
+        [
+          49,
+          3,
+          16,
+          12
+        ],
+        [
+          77,
+          3,
+          16,
+          12
+        ]
+      ]
+    ],
+    "size": [
+      [
+        515,
+        355
+      ],
+      [
+        1155,
+        640
+      ]
+    ]
+  },
+  "boundary": {
+    "pages": [
+      158,
+      100
+    ],
+    "title": [
+      "边界的三个部分",
+      "Three pieces of the boundary"
+    ],
+    "note": [
+      "原书第 158 页第二图中，左侧的 L′ 和右侧的 L 是不同的边界部分。下方的箭头指向第三部分，译图保留了这三处标记。",
+      "In the second figure on page 158, the left label is L′ and the right one is L. The arrow below points to the third piece of the boundary."
+    ],
+    "marks": [
+      [
+        [
+          4,
+          46,
+          10,
+          15
+        ],
+        [
+          80,
+          62,
+          10,
+          15
+        ]
+      ],
+      [
+        [
+          3,
+          46,
+          7,
+          13
+        ],
+        [
+          83,
+          67,
+          7,
+          13
+        ]
+      ]
+    ],
+    "size": [
+      [
+        690,
+        420
+      ],
+      [
+        1150,
+        610
+      ]
+    ]
+  },
+  "gluing": {
+    "pages": [
+      269,
+      172
+    ],
+    "title": [
+      "边界如何粘合",
+      "Gluing the boundary"
+    ],
+    "note": [
+      "沿着圆筒上的接缝看，近端是 a、e，远端是 b、d。重绘时逐一核对四个字母的位置，并用虚线表示远端被遮住的轮廓。",
+      "Follow the seam along the cylinder. The near end is marked a and e, the far end b and d. The dashed arc marks the hidden edge."
+    ],
+    "marks": [
+      [
+        [
+          66,
+          74,
+          6,
+          12
+        ],
+        [
+          91,
+          56,
+          7,
+          14
+        ]
+      ],
+      [
+        [
+          67,
+          69,
+          7,
+          14
+        ],
+        [
+          92,
+          52,
+          6,
+          14
+        ]
+      ]
+    ],
+    "size": [
+      [
+        1292,
+        736
+      ],
+      [
+        1549,
+        832
+      ]
+    ]
+  }
+};
+  const figurePanel = $('#gluing');
+  function changeFigure(key) {
+    const data = figures[key];
+    const update = (node, pair) => {
+      [node.dataset.zh, node.dataset.en] = pair;
+      node.textContent = pair[zh() ? 0 : 1];
+    };
+    all('[data-figure]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.figure === key)));
+    all('.leaf', figurePanel).forEach((leaf, side) => {
+      const n = data.pages[side];
+      $('.page-number', leaf).textContent = 'p. ' + n;
+      const button = $('.enlarge', leaf);
+      button.dataset.labelZh = '放大' + (side ? '中文译本' : '英文原书') + '第 ' + n + ' 页节选';
+      button.dataset.labelEn = 'Enlarge ' + (side ? 'translation' : 'original') + ', page ' + n;
+      const img = $('img', leaf);
+      const [w,h] = data.size[side];
+      img.width = w;
+      img.height = h;
+      img.src = 'excerpts/' + key + (side ? '-zh.png' : '-en.png');
+      img.dataset.altZh = data.title[0] + '。' + data.note[0];
+      img.dataset.altEn = data.title[1] + '. ' + data.note[1];
+      $('.clip', leaf).style.setProperty('--figure-width', Math.min(100, 55 * w / h) + '%');
+      all('i', leaf).forEach((mark,i) => {
+        const [x,y,width,height] = data.marks[side][i];
+        Object.assign(mark.style,{left:x+'%',top:y+'%',width:width+'%',height:height+'%'});
+      });
+    });
+    update($('.comment h3', figurePanel), data.title);
+    update($('.comment p', figurePanel), data.note);
+    dictionary();
+    status.textContent = data.title[zh() ? 0 : 1];
+  }
+  all('[data-figure]').forEach(btn => btn.addEventListener('click', () => changeFigure(btn.dataset.figure)));
+
   function selectTab(index) {
+    $('.plates').hidden = index !== 0;
     tabs.forEach((tab, i) => {
       const chosen = i === index;
       tab.setAttribute('aria-selected', String(chosen));

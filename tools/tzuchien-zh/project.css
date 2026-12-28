@@ -165,3 +165,16 @@ dialog::backdrop { background: #0b162acd; }
   .viewer-actions button { min-width: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+.plates { display: flex; gap: 8px; align-items: center; padding: 6px 20px; background: var(--mat); border: 1px solid #d5dee8; border-bottom: none; }
+.plates span { font: 13px var(--ui); color: var(--dim); margin-right: 8px; }
+.plates button { min-width: 68px; min-height: 38px; font: italic 16px Georgia,serif; }
+.plates button[aria-pressed=true] { color: white; background: var(--blue); }
+#gluing .sheet { aspect-ratio: 1.75; min-height: 0; }
+#gluing .clip { width: var(--figure-width,100%); }
+@media(max-width:650px) {
+ .plates { padding: 3px 6px; margin-inline:-6px; gap: 0; }
+ .plates span { display:none; }
+ .plates button { flex:1; min-height:44px; min-width:0; font-size:15px; }
+ #gluing .sheet { aspect-ratio:1.45; padding: 1%; }
+}
