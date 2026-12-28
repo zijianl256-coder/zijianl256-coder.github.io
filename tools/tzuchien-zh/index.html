@@ -3,70 +3,195 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tzuchien 中译用于数学书的中文翻译、LaTeX 重排与逐页审校。对照 Stong《配边理论讲义》的原书与译本节选，查看插图重绘、定义编号和公式回引。">
   <title>Tzuchien 中译 · 开源工具</title>
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="project.css">
 </head>
-<body data-title-zh="Tzuchien 中译 · 开源工具" data-title-en="Tzuchien · Open Source">
+<body data-title-zh="Tzuchien 中译 · 开源工具" data-title-en="Tzuchien · Translating mathematics into Chinese">
 <a class="skip-link" href="#main" data-zh="跳转到内容" data-en="Skip to content">跳转到内容</a>
 <div class="page project-page">
   <header>
-    <nav aria-label="Site navigation" data-label-zh="站点导航" data-label-en="Site navigation">
+    <nav aria-label="站点导航" data-label-zh="站点导航" data-label-en="Site navigation">
       <a class="brand" href="../../">Tzuchien</a>
       <a class="project-nav" href="../../#open-source" data-zh="开源工具" data-en="Open Source">开源工具</a>
+      <a class="repo" href="https://github.com/zijianl256-coder/tzuchien-zh">GitHub <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch to English">中文 / EN</button>
     </nav>
   </header>
   <main id="main">
-    <section class="project-hero" aria-labelledby="project-title">
-      <div class="project-intro">
-        <p class="project-kicker" data-zh="数学书译排工具" data-en="MATHEMATICAL TYPESETTING">数学书译排工具</p>
-        <h1 id="project-title" data-zh="Tzuchien 中译" data-en="Tzuchien">Tzuchien 中译</h1>
-        <p class="project-subtitle" data-zh="数学书的 LaTeX 译排与审校" data-en="A LaTeX workflow for Chinese translations of mathematics books">数学书的 LaTeX 译排与审校</p>
-        <p class="project-summary" data-zh="从原书 PDF 或英文 LaTeX 建立中文工程。逐章译排，保留定理与公式编号，用术语表、审计报告和原页锚点核对成稿。" data-en="Start from a source PDF or an English LaTeX project. Translate chapter by chapter, preserve theorem and equation numbering, and check the result against a glossary, audit reports, and source-page anchors.">从原书 PDF 或英文 LaTeX 建立中文工程。逐章译排，保留定理与公式编号，用术语表、审计报告和原页锚点核对成稿。</p>
-        <div class="project-actions">
-          <a class="project-button" href="tzuchien-zh-v0.1.0.zip" download><span data-zh="下载 v0.1.0" data-en="Download v0.1.0">下载 v0.1.0</span><span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="#quick-start" data-zh="安装与使用" data-en="Installation">安装与使用</a>
-          <a class="text-link" href="linear-projections-zh.pdf" data-zh="样例 PDF ↗" data-en="Sample PDF ↗">样例 PDF ↗</a>
+    <section class="intro" aria-labelledby="project-title">
+      <div>
+        <h1 id="project-title"><span data-zh="Tzuchien 中译" data-en="Tzuchien">Tzuchien 中译</span><em lang="en">Skill</em></h1>
+        <p class="subtitle" data-zh="数学书的 LaTeX 译排与审校" data-en="Translating mathematics into Chinese with LaTeX">数学书的 LaTeX 译排与审校</p>
+      </div>
+      <div>
+        <p class="lead" data-zh="我把翻译数学书时用的规则、LaTeX 模板和校对脚本整理成了一套 AI 技能。助手可以对照原书 PDF 或英文源码，分章译排，逐页核对证明和公式，生成带交叉引用的中文 PDF 和可独立编译的 LaTeX 工程。" data-en="This skill gives an AI assistant my translation guidelines, LaTeX templates and review scripts. Starting with a PDF or English LaTeX source, it helps translate each chapter and check proofs and equations page by page. The result is a linked Chinese PDF and a self-contained LaTeX project.">我把翻译数学书时用的规则、LaTeX 模板和校对脚本整理成了一套 AI 技能。助手可以对照原书 PDF 或英文源码，分章译排，逐页核对证明和公式，生成带交叉引用的中文 PDF 和可独立编译的 LaTeX 工程。</p>
+        <div class="links">
+          <a href="#workflow"><span data-zh="2.0 工作流程" data-en="2.0 workflow">2.0 工作流程</span><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+          <a href="#quick-start"><span data-zh="公开版下载与安装" data-en="Download and install">公开版下载与安装</span><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
         </div>
       </div>
-      <figure class="sample-figure">
-        <a class="sample-image" href="linear-projections-zh.pdf" aria-label="查看《线性投影》样例 PDF" data-label-zh="查看《线性投影》样例 PDF" data-label-en="Open the Linear Projections sample PDF">
-          <img src="sample-page.png" alt="《线性投影》译本正文，显示定义、定理和证明" data-alt-zh="《线性投影》译本正文，显示定义、定理和证明" data-alt-en="Translated chapter showing a definition, theorem, and proof" width="620" height="510">
-        </a>
-        <figcaption>
-          <span data-zh="《线性投影》 · 译本正文" data-en="Linear Projections · Translated chapter">《线性投影》 · 译本正文</span>
-          <a class="text-link" href="linear-projections-en.pdf" data-zh="对照英文底本 ↗" data-en="English source ↗">对照英文底本 ↗</a>
-        </figcaption>
-      </figure>
     </section>
-
-    <section class="project-workflow" aria-label="译排流程" data-label-zh="译排流程" data-label-en="Translation workflow">
-      <article>
-        <h2 data-zh="建立译排工程" data-en="Set up the project">建立译排工程</h2>
-        <p data-zh="记录印刷页与 PDF 物理页的对应关系，按底本配置定理、公式和图的编号。" data-en="Map printed pages to physical PDF pages and configure theorem, equation, and figure numbering from the source.">记录印刷页与 PDF 物理页的对应关系，按底本配置定理、公式和图的编号。</p>
-      </article>
-      <article>
-        <h2 data-zh="按章译排" data-en="Translate by chapter">按章译排</h2>
-        <p data-zh="共享术语表和编号规则，每章单独试编。索引页码自动链接回译文正文。" data-en="Share a glossary and numbering rules across chapters. Compile chapters independently and link index entries back to the translation.">共享术语表和编号规则，每章单独试编。索引页码自动链接回译文正文。</p>
-      </article>
-      <article>
-        <h2 data-zh="审校与交付" data-en="Review the edition">审校与交付</h2>
-        <p data-zh="用脚本核对编号、公式与术语，逐页对照底本复核数学内容，并查看最终 PDF。" data-en="Audit numbering, formulas, and terminology. Review the mathematical content against the source and inspect the final PDF.">用脚本核对编号、公式与术语，逐页对照底本复核数学内容，并查看最终 PDF。</p>
-      </article>
-    </section>
-
-    <section class="project-install" id="quick-start" aria-labelledby="quick-start-title">
-      <div>
-        <h2 id="quick-start-title" data-zh="安装与使用" data-en="Installation">安装与使用</h2>
-        <p data-zh="解压源码，将含 SKILL.md 的内层 tzuchien-zh 目录装入宿主的技能目录，也可以直接运行 Python 脚本。样例使用 Windows、Python 与 TeX Live 验证。" data-en="Unpack the source. Add the inner tzuchien-zh folder containing SKILL.md to your host’s skills directory, or run the Python scripts directly. The sample was verified on Windows with Python and TeX Live.">解压源码，将含 SKILL.md 的内层 tzuchien-zh 目录装入宿主的技能目录，也可以直接运行 Python 脚本。样例使用 Windows、Python 与 TeX Live 验证。</p>
-        <a class="text-link" href="https://github.com/zijianl256-coder/tzuchien-zh#安装" data-zh="GitHub 安装说明 ↗" data-en="Setup guide on GitHub ↗">GitHub 安装说明 ↗</a>
+    <section id="comparison" aria-labelledby="comparison-title">
+      <div class="section-top">
+        <div>
+          <h2 id="comparison-title" data-zh="《配边理论讲义》原译对照" data-en="Stong in translation">《配边理论讲义》原译对照</h2>
+          <p class="byline" lang="en">Robert E. Stong <span>·</span> <cite>Notes on Cobordism Theory</cite> <span>·</span> 1968</p>
+        </div>
+        <div role="tablist" aria-label="选择对照内容" data-label-zh="选择对照内容" data-label-en="Select an excerpt">
+          <button type="button" role="tab" id="tab-gluing" aria-controls="gluing" aria-selected="true" tabindex="0"><span class="ord" aria-hidden="true">01</span><span data-zh="插图重绘" data-en="Diagrams">插图重绘</span></button>
+          <button type="button" role="tab" id="tab-category" aria-controls="category" aria-selected="false" tabindex="-1"><span class="ord" aria-hidden="true">02</span><span data-zh="定义编号" data-en="Definitions">定义编号</span></button>
+          <button type="button" role="tab" id="tab-formula" aria-controls="formula" aria-selected="false" tabindex="-1"><span class="ord" aria-hidden="true">03</span><span data-zh="公式回引" data-en="Equations">公式回引</span></button>
+        </div>
       </div>
-      <pre tabindex="0"><code>python ./tzuchien-zh/scripts/new_zh_book.py ./book-zh --title "书名" --chapters 1 --source-pdf ./book.pdf</code></pre>
+      <div class="reader">
+        <section id="gluing" role="tabpanel" aria-labelledby="tab-gluing">
+          <div class="spread">
+            <div class="leaf">
+              <div class="folio"><span data-zh="英文原书" data-en="English original">英文原书</span><span class="page-number">p. 269</span>
+                <button type="button" class="enlarge" aria-label="放大英文原书第 269 页节选" data-label-zh="放大英文原书第 269 页节选" data-label-en="Enlarge english original, page 269"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
+              </div>
+              <div class="sheet">
+                <div class="clip">
+                  <img src="excerpts/gluing-en.png" alt="原图从切去两角的矩形画到粘合后的圆筒。" data-alt-zh="原图从切去两角的矩形画到粘合后的圆筒。" data-alt-en="The original figure shows a rectangle with two corners cut off and the resulting cylinder." width="710" height="405" draggable="false">
+                  <i aria-hidden="true" style="left:65.92%;top:74.32%;width:6.20%;height:11.36%"></i><i aria-hidden="true" style="left:91.55%;top:56.54%;width:6.20%;height:13.33%"></i>
+                </div>
+              </div>
+            </div>
+            <div class="leaf">
+              <div class="folio"><span data-zh="中文译本" data-en="Chinese translation">中文译本</span><span class="page-number">p. 172</span>
+                <button type="button" class="enlarge" aria-label="放大中文译本第 172 页节选" data-label-zh="放大中文译本第 172 页节选" data-label-en="Enlarge chinese translation, page 172"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
+              </div>
+              <div class="sheet">
+                <div class="clip">
+                  <img src="excerpts/gluing-zh.png" alt="重绘图保留两处切角、粘合方向和圆筒两端的标记。" data-alt-zh="重绘图保留两处切角、粘合方向和圆筒两端的标记。" data-alt-en="The redrawing preserves the cut corners, the direction of gluing and the labels at both ends." width="710" height="382" draggable="false">
+                  <i aria-hidden="true" style="left:67.61%;top:68.85%;width:6.34%;height:13.61%"></i><i aria-hidden="true" style="left:92.11%;top:52.62%;width:6.06%;height:13.61%"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="comment">
+            <h3 data-zh="边界如何粘合" data-en="Gluing the boundary">边界如何粘合</h3>
+            <p data-zh="沿着圆筒上的接缝看，近端是 a、e，远端是 b、d。用 TikZ 重绘时，逐一核对这四个字母的位置，并用虚线表示远端被遮住的轮廓。" data-en="Follow the seam along the cylinder. The near end is marked a and e, the far end b and d. The TikZ drawing keeps these labels in place and uses a dashed arc for the hidden edge.">沿着圆筒上的接缝看，近端是 a、e，远端是 b、d。用 TikZ 重绘时，逐一核对这四个字母的位置，并用虚线表示远端被遮住的轮廓。</p>
+          </div>
+        </section>
+        <section id="category" role="tabpanel" aria-labelledby="tab-category" hidden>
+          <div class="spread">
+            <div class="leaf">
+              <div class="folio"><span data-zh="英文原书" data-en="English original">英文原书</span><span class="page-number">p. 4</span>
+                <button type="button" class="enlarge" aria-label="放大英文原书第 4 页节选" data-label-zh="放大英文原书第 4 页节选" data-label-en="Enlarge english original, page 4"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
+              </div>
+              <div class="sheet">
+                <div class="clip">
+                  <img src="excerpts/category-en.png" alt="无编号的配边范畴定义，由三元组和四个条件组成。" data-alt-zh="无编号的配边范畴定义，由三元组和四个条件组成。" data-alt-en="The unnumbered definition of a cobordism category gives a triple and four conditions." width="710" height="307" draggable="false">
+                  <i aria-hidden="true" style="left:8.03%;top:2.93%;width:15.49%;height:11.07%"></i><i aria-hidden="true" style="left:27.46%;top:2.93%;width:24.37%;height:11.07%"></i>
+                </div>
+              </div>
+            </div>
+            <div class="leaf">
+              <div class="folio"><span data-zh="中文译本" data-en="Chinese translation">中文译本</span><span class="page-number">p. 2</span>
+                <button type="button" class="enlarge" aria-label="放大中文译本第 2 页节选" data-label-zh="放大中文译本第 2 页节选" data-label-en="Enlarge chinese translation, page 2"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
+              </div>
+              <div class="sheet">
+                <div class="clip">
+                  <img src="excerpts/category-zh.png" alt="定义 1.1.1 在“配边范畴”后附英文原词，依次列出四个条件。" data-alt-zh="定义 1.1.1 在“配边范畴”后附英文原词，依次列出四个条件。" data-alt-en="Definition 1.1.1 includes the English term and lists the same four conditions in Chinese." width="710" height="167" draggable="false">
+                  <i aria-hidden="true" style="left:1.41%;top:4.19%;width:14.65%;height:19.76%"></i><i aria-hidden="true" style="left:16.48%;top:4.19%;width:38.73%;height:19.76%"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="comment">
+            <h3 data-zh="配边范畴的四个条件" data-en="Four conditions for a cobordism category">配边范畴的四个条件</h3>
+            <p data-zh="原书在 Definition 下画线，没有编号。译本补上“定义 1.1.1”，首次出现的“配边范畴”旁保留英文，四个条件仍按原序排列。下文再提到这个定义时，可以从编号跳回来。" data-en="The original underlines “Definition” without a number. Definition 1.1.1 keeps the English term alongside 配边范畴 and preserves the order of the four conditions. Later references in the PDF link back to the definition.">原书在 Definition 下画线，没有编号。译本补上“定义 1.1.1”，首次出现的“配边范畴”旁保留英文，四个条件仍按原序排列。下文再提到这个定义时，可以从编号跳回来。</p>
+          </div>
+        </section>
+        <section id="formula" role="tabpanel" aria-labelledby="tab-formula" hidden>
+          <div class="spread">
+            <div class="leaf">
+              <div class="folio"><span data-zh="英文原书" data-en="English original">英文原书</span><span class="page-number">p. 33</span>
+                <button type="button" class="enlarge" aria-label="放大英文原书第 33 页节选" data-label-zh="放大英文原书第 33 页节选" data-label-en="Enlarge english original, page 33"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
+              </div>
+              <div class="sheet">
+                <div class="clip">
+                  <img src="excerpts/formula-en.png" alt="原书列出复合映射，下一行用 giving a map 承接。" data-alt-zh="原书列出复合映射，下一行用 giving a map 承接。" data-alt-en="An unnumbered composite is followed by the phrase “giving a map”." width="710" height="186" draggable="false">
+                  <i aria-hidden="true" style="left:25.21%;top:46.24%;width:50.85%;height:23.66%"></i><i aria-hidden="true" style="left:2.25%;top:81.18%;width:17.04%;height:16.67%"></i>
+                </div>
+              </div>
+            </div>
+            <div class="leaf">
+              <div class="folio"><span data-zh="中文译本" data-en="Chinese translation">中文译本</span><span class="page-number">p. 19</span>
+                <button type="button" class="enlarge" aria-label="放大中文译本第 19 页节选" data-label-zh="放大中文译本第 19 页节选" data-label-en="Enlarge chinese translation, page 19"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></button>
+              </div>
+              <div class="sheet">
+                <div class="clip">
+                  <img src="excerpts/formula-zh.png" alt="复合映射左侧编为式 (3.1)，下文用蓝色编号回引。" data-alt-zh="复合映射左侧编为式 (3.1)，下文用蓝色编号回引。" data-alt-en="The composite is numbered (3.1) on the left, with a blue link in the sentence below." width="710" height="141" draggable="false">
+                  <i aria-hidden="true" style="left:1.69%;top:34.04%;width:8.17%;height:30.50%"></i><i aria-hidden="true" style="left:8.73%;top:70.92%;width:8.03%;height:27.66%"></i>
+                  <button type="button" class="eq-jump" aria-label="演示回引到式 (3.1)" data-label-zh="演示回引到式 (3.1)" data-label-en="Show the destination of reference (3.1)"></button>
+                  <span class="eq-target" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="comment">
+            <h3 data-zh="从正文回到式 (3.1)" data-en="A link back to equation (3.1)">从正文回到式 (3.1)</h3>
+            <p data-zh="原书用“giving a map”承接上一行的复合映射。译本给这个复合映射加了左侧编号，下一句写作“由式 (3.1) 得到映射”。点击译文中的蓝色编号，试试回引。" data-en="The words “giving a map” refer to the composite just above. The translation numbers that composite in the left margin and cites it in the next sentence. Try the blue (3.1) in the Chinese extract.">原书用“giving a map”承接上一行的复合映射。译本给这个复合映射加了左侧编号，下一句写作“由式 (3.1) 得到映射”。点击译文中的蓝色编号，试试回引。</p>
+          </div>
+        </section>
+        <button class="mark-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span data-zh="显示标注" data-en="Show highlights">显示标注</span></button>
+      </div>
+      <p class="credit"><span lang="en">© 1968 Princeton University Press.</span> <span data-zh="仅节选局部用于译排评析。页码按原书和译本各自的印刷页标注。" data-en="Extracts for commentary on translation and typesetting. Page numbers follow the printed editions.">仅节选局部用于译排评析。页码按原书和译本各自的印刷页标注。</span></p>
+    </section>
+    <section id="workflow" class="feature" aria-labelledby="workflow-title">
+      <div>
+        <p class="eyebrow">TZUCHIEN-ZH &nbsp; / &nbsp; 2.0</p>
+        <h2 id="workflow-title" data-zh="一本数学书如何译成中文" data-en="From source to Chinese edition">一本数学书如何译成中文</h2>
+        <p class="aside" data-zh="校对 Stong 译本时，我发现五处目录链接都会跳到标题的前一页。例如，点第 2.1 节“切丛上的结构”，原先会打开 PDF 第 15 页，标题却在第 16 页。2.0 把逐项核对链接落点列入了交付前的检查。" data-en="Five contents links in the Stong translation landed a page early. The link to Section 2.1, for example, opened PDF page 15 while the heading was on page 16. Checking actual PDF destinations is now part of the 2.0 workflow.">校对 Stong 译本时，我发现五处目录链接都会跳到标题的前一页。例如，点第 2.1 节“切丛上的结构”，原先会打开 PDF 第 15 页，标题却在第 16 页。2.0 把逐项核对链接落点列入了交付前的检查。</p>
+        <p class="fact" data-zh="重编后，共核对 541 条链接、352 个不同的跳转位置。" data-en="After the rebuild, we checked 541 links to 352 distinct destinations.">重编后，共核对 541 条链接、352 个不同的跳转位置。</p>
+      </div>
+      <ol>
+          <li><span class="ord" aria-hidden="true">01</span><div><h3 data-zh="对齐原书页码" data-en="Map the source pages">对齐原书页码</h3><p data-zh="扫描本里的封面、扉页会改变 PDF 页序。先记录印刷页与文件页的对应关系，再为原书各页设置定位点。" data-en="Covers and front matter shift the PDF page count. Record the correspondence between printed and digital pages, then give each source page an anchor.">扫描本里的封面、扉页会改变 PDF 页序。先记录印刷页与文件页的对应关系，再为原书各页设置定位点。</p></div></li>
+          <li><span class="ord" aria-hidden="true">02</span><div><h3 data-zh="确定编号与版式" data-en="Set the numbering and layout">确定编号与版式</h3><p data-zh="通常沿用原书编号。Stong 这本书有不少条目无号，译本按章、节补号，公式单独计数。先试排一节，检查目录、换行与跨页引用。" data-en="Keep the original numbers where possible. For Stong’s unnumbered entries, we supplied numbers by chapter and section, counting equations separately. A trial section lets us check line breaks, contents and cross-page references.">通常沿用原书编号。Stong 这本书有不少条目无号，译本按章、节补号，公式单独计数。先试排一节，检查目录、换行与跨页引用。</p></div></li>
+          <li><span class="ord" aria-hidden="true">03</span><div><h3 data-zh="约定术语和符号" data-en="Agree on terminology">约定术语和符号</h3><p data-zh="先整理全书共用的术语表，记录译名及其适用语境。例如 cobordism 译为“配边”，cobordant 在这里译为“配边等价”。" data-en="A shared glossary records translations in context. For instance, cobordism becomes 配边, while cobordant is rendered here as 配边等价.">先整理全书共用的术语表，记录译名及其适用语境。例如 cobordism 译为“配边”，cobordant 在这里译为“配边等价”。</p></div></li>
+          <li><span class="ord" aria-hidden="true">04</span><div><h3 data-zh="分章译排，逐页复核" data-en="Translate and review">分章译排，逐页复核</h3><p data-zh="多个智能体可以分章协作，再由另一位审校者逐页对照原书，核对假设、证明、公式和图中的标记。确认的译排错误直接修正，原书疑点另记。" data-en="Agents can work on separate chapters. An independent reviewer then checks hypotheses, proofs, equations and figure labels page by page. Correct translation and typesetting errors, and log possible source errors separately.">多个智能体可以分章协作，再由另一位审校者逐页对照原书，核对假设、证明、公式和图中的标记。确认的译排错误直接修正，原书疑点另记。</p></div></li>
+          <li><span class="ord" aria-hidden="true">05</span><div><h3 data-zh="重编并检查跳转" data-en="Rebuild and test links">重编并检查跳转</h3><p data-zh="把精简后的源码包解压到新目录，从头编译。逐项检查目录、正文引用和书目链接在 PDF 中的实际落点。" data-en="Unpack the source bundle into a clean directory and compile from scratch. Verify where contents links, cross-references and citations actually land in the PDF.">把精简后的源码包解压到新目录，从头编译。逐项检查目录、正文引用和书目链接在 PDF 中的实际落点。</p></div></li>
+      </ol>
+    </section>
+    <section id="quick-start" class="feature" aria-labelledby="quick-start-title">
+      <div>
+        <p class="eyebrow">TZUCHIEN-ZH &nbsp; / &nbsp; v0.1.0</p>
+        <h2 id="quick-start-title" data-zh="下载与安装" data-en="Download and install">下载与安装</h2>
+        <p class="aside" data-zh="目前公开下载的是 v0.1.0。上面的 2.0 是我在本地使用的新版流程。" data-en="The public download is v0.1.0. The 2.0 workflow described above is the version I use locally.">目前公开下载的是 v0.1.0。上面的 2.0 是我在本地使用的新版流程。</p>
+        <a class="download" href="tzuchien-zh-v0.1.0.zip" download><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-zh="下载 v0.1.0" data-en="Download v0.1.0">下载 v0.1.0</span></a>
+      </div>
+      <div class="instructions">
+        <h3 data-zh="从 PDF 新建工程" data-en="Start from a PDF">从 PDF 新建工程</h3>
+        <p data-zh="解压后，将包含 SKILL.md 的 tzuchien-zh 文件夹放入所用工具的技能目录。也可以直接运行 Python 脚本。下方命令创建一个单章工程，样例在 Windows、Python 和 TeX Live 环境中验证过。" data-en="Unpack the archive and place the tzuchien-zh folder containing SKILL.md in your host’s skills directory. You can also run the Python scripts directly. This command creates a one-chapter project. The sample was tested on Windows with Python and TeX Live.">解压后，将包含 SKILL.md 的 tzuchien-zh 文件夹放入所用工具的技能目录。也可以直接运行 Python 脚本。下方命令创建一个单章工程，样例在 Windows、Python 和 TeX Live 环境中验证过。</p>
+        <pre tabindex="0"><code>python ./tzuchien-zh/scripts/new_zh_book.py ./book-zh --title "书名" --chapters 1 --source-pdf ./book.pdf</code></pre>
+        <a class="inline-link" href="https://github.com/zijianl256-coder/tzuchien-zh#安装"><span data-zh="GitHub 安装说明" data-en="Setup guide on GitHub">GitHub 安装说明</span><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <div class="sample"><h3 data-zh="《线性投影》公开样例" data-en="Linear Projections sample">《线性投影》公开样例</h3>
+          <a class="inline-link" href="linear-projections-en.pdf"><span data-zh="英文 PDF" data-en="English PDF">英文 PDF</span><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="inline-link" href="linear-projections-zh.pdf"><span data-zh="中文 PDF" data-en="Chinese PDF">中文 PDF</span><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer><span>Tzuchien</span><a class="text-link" href="../../" data-zh="返回主页" data-en="Back to home">返回主页</a></footer>
+  <footer><a class="inline-link" href="../../"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-zh="返回主页" data-en="Back to home">返回主页</span></a><span>© Tzuchien</span></footer>
 </div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <strong id="viewer-title"></strong>
+    <button type="button" id="close" autofocus aria-label="关闭" data-label-zh="关闭" data-label-en="Close"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="viewport" tabindex="0"><div class="canvas"></div></div>
+  <div class="viewer-actions">
+    <button type="button" id="switch-side"></button>
+    <button type="button" id="minus" aria-label="缩小" data-label-zh="缩小" data-label-en="Zoom out"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button type="button" id="reset" aria-label="恢复适合窗口的大小" data-label-zh="恢复适合窗口的大小" data-label-en="Fit to window">100%</button>
+    <button type="button" id="plus" aria-label="放大" data-label-zh="放大" data-label-en="Zoom in"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+</dialog>
+<div class="sr-only" role="status" id="feedback"></div>
 <script src="../../content.js"></script>
 <script src="project.js"></script>
 </body>
